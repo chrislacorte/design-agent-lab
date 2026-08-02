@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Agent Lab — Showcase</title>
+  <link rel="stylesheet" href="../tokens/design-tokens.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-family-base, system-ui, -apple-system, sans-serif);
+      font-size: var(--font-size-base, 1rem);
+      line-height: var(--line-height-base, 1.5);
+      color: var(--color-text, #1a1a1a);
+      background: var(--color-background, #fafafa);
+    }
+
+    .layout {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: var(--spacing-lg, 2rem) var(--spacing-md, 1.5rem);
+    }
+
+    header {
+      margin-bottom: var(--spacing-xl, 3rem);
+      padding-bottom: var(--spacing-md, 1.5rem);
+      border-bottom: 1px solid var(--color-border, #e5e5e5);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: var(--font-size-xl, 1.75rem);
+      font-weight: var(--font-weight-semibold, 600);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--color-text-muted, #666);
+      font-size: var(--font-size-sm, 0.9375rem);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--spacing-xl, 3rem) var(--spacing-md, 1.5rem);
+      border: 1px dashed var(--color-border, #d4d4d4);
+      border-radius: var(--radius-md, 8px);
+      background: var(--color-surface, #fff);
+    }
+
+    .empty-state p {
+      margin: 0 0 0.5rem;
+      font-size: var(--font-size-lg, 1.125rem);
+      font-weight: var(--font-weight-medium, 500);
+    }
+
+    .empty-state small {
+      color: var(--color-text-muted, #888);
+    }
+
+    .gallery {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--spacing-md, 1rem);
+    }
+
+    .gallery:empty {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <h1>Design Agent Lab</h1>
+      <p class="subtitle">Galerie aller Cloud-Agent-Umsetzungen</p>
+    </header>
+
+    <main>
+      <ul class="gallery" id="gallery">
+        <!-- Agent fügt hier Einträge hinzu, z. B.:
+        <li>
+          <a href="components/2026-08-02-login/">2026-08-02 — Login</a>
+        </li>
+        -->
+      </ul>
+
+      <div class="empty-state" id="empty-state">
+        <p>Noch keine Komponenten</p>
+        <small>Starte Run 1 im Cloud Agent — die erste Umsetzung erscheint hier.</small>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const gallery = document.getElementById('gallery');
+    const emptyState = document.getElementById('empty-state');
+    if (gallery.children.length > 0) {
+      emptyState.hidden = true;
+    }
+  </script>
+</body>
+</html>

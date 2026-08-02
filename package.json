@@ -1,0 +1,14 @@
+{
+  "name": "design-agent-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Test-Setup für Cursor Cloud Agents — Design-Stil in STYLE.md, Umsetzungen im Showcase",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}
