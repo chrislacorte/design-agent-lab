@@ -21,7 +21,7 @@ gh repo create design-agent-lab --private --source=. --remote=origin --push
 Falls Repo schon existiert:
 
 ```bash
-git remote add origin https://github.com/thechrislacorte-ux/design-agent-lab.git
+git remote add origin https://github.com/chrislacorte/design-agent-lab.git
 git push -u origin main
 ```
 
