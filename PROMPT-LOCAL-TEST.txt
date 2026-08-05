@@ -1,0 +1,13 @@
+Lokaler Test-Run (ohne Bild) — Design Agent Lab
+
+Lies STYLE.md, tokens/design-tokens.css und showcase/index.html.
+
+Aufgabe: Erstelle einen minimalen Demo-Stil und eine Willkommens-Karte als ersten Showcase-Eintrag.
+
+1. STYLE.md befüllen mit einem klaren, modernen Basis-Stil (Farben, Typo, Spacing, Button-Regeln)
+2. tokens/design-tokens.css mit passenden CSS-Custom-Properties aktualisieren
+3. Statische Willkommens-Karte (HTML/CSS) unter showcase/components/2026-08-05-welcome/
+4. Eintrag in showcase/index.html (Galerie-Liste, Empty-State ausblenden wenn Einträge da sind)
+5. npm run dev starten und kurz bestätigen, dass /showcase/ erreichbar ist
+
+Halte alles simpel — Ziel ist ein sichtbares Ergebnis zum Konzept-Test, kein perfektes Design.

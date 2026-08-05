@@ -1,51 +1,67 @@
 # Stil-Profil
 
-> Diese Datei wird vom Cloud Agent gepflegt. Nach Run 1 sollten hier die extrahierten Design-Regeln stehen.
+> Basis-Stil aus **Local Run 0** (2026-08-05). Wird bei jedem Agent-Lauf ergänzt, nicht überschrieben.
 
 ---
 
 ## Farben
 
-<!-- Primär, Sekundär, Hintergrund, Text, Akzente, Fehler, Erfolg -->
-
-_Noch nicht definiert — wird vom Agent nach dem ersten Design-Lauf befüllt._
+| Rolle | Wert | Verwendung |
+|-------|------|------------|
+| Primär | `#2563eb` | Buttons, Links, Akzente |
+| Sekundär | `#64748b` | Untertitel, Meta |
+| Hintergrund | `#fafafa` | Seiten-Hintergrund |
+| Surface | `#ffffff` | Karten, Panels |
+| Text | `#1a1a1a` | Fließtext |
+| Text muted | `#666666` | Hilfstext |
+| Border | `#e5e5e5` | Trennlinien |
 
 ---
 
 ## Typografie
 
-<!-- Schriftfamilien, Größen, Zeilenhöhen, Gewichte -->
-
-_Noch nicht definiert._
+- **Basis:** system-ui Stack
+- **Überschriften:** 600 (semibold), leichtes negatives Letter-Spacing
+- **Fließtext:** 1rem / 1.5 Zeilenhöhe
+- **Klein:** 0.9375rem für Meta und Labels
 
 ---
 
 ## Spacing
 
-<!-- Basis-Einheit, Padding, Margin, Border-Radius -->
-
-_Noch nicht definiert._
+- Basis-Raster: **4px** (0.25rem)
+- Karten-Padding: **1.5rem** (`--spacing-lg`)
+- Sektions-Abstand: **2rem** (`--spacing-xl`)
+- Border-Radius Karten: **12px** (`--radius-lg`)
 
 ---
 
 ## Komponenten
 
-<!-- Buttons, Inputs, Cards, Navigation — wiederkehrende Muster -->
+### Primary Button
+- Hintergrund: `--color-primary`
+- Text: weiß, `--font-weight-medium`
+- Padding: `0.625rem 1.25rem`
+- Radius: `--radius-md`
+- Hover: leicht abdunkeln (`filter: brightness(0.95)`)
 
-_Noch nicht definiert._
+### Card
+- Hintergrund: `--color-surface`
+- Border: 1px `--color-border` oder `--shadow-md`
+- Radius: `--radius-lg`
+- Padding: `--spacing-lg`
 
 ---
 
 ## Do / Don't
 
-<!-- Was immer / nie tun im Stil -->
-
-_Noch nicht definiert._
+**Do:** CSS-Variablen aus `tokens/design-tokens.css` nutzen.  
+**Do:** Komponenten unter `showcase/components/YYYY-MM-DD-name/` isolieren.  
+**Don't:** Hardcoded Hex-Werte in Komponenten, wenn Token existiert.  
+**Don't:** `STYLE.md` ohne neuen erkennbaren Stil-Muster erweitern.
 
 ---
 
 ## Notizen
 
-<!-- Offene Fragen, Ausnahmen, Marken-Kontext -->
-
-_Noch nicht definiert._
+- Run 0: Demo-Willkommens-Karte ohne Referenz-Bild — Platzhalter-Stil für weitere Runs.

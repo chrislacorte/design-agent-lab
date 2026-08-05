@@ -14,7 +14,8 @@ Ein Test-Setup für **Cursor Cloud Agents**: Du gibst Design-Vorgaben (Bild oder
 
 | Schritt | Dokument |
 |---------|----------|
-| GitHub, Cloud Environment, erste Runs | [SETUP.md](./SETUP.md) |
+| **Ohne GitHub — Local Agent testen** | [LOCAL-TEST.md](./LOCAL-TEST.md) |
+| GitHub, Cloud Environment, Cloud Runs | [SETUP.md](./SETUP.md) |
 | Copy-Paste-Prompts für Run 1–3 | [AGENT-PROMPTS.md](./AGENT-PROMPTS.md) |
 | Optional: tägliche Automation | [AUTOMATION.md](./AUTOMATION.md) |
 
