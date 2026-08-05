@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chris Gerber — Portfolio (Design Agent Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../tokens/design-tokens.css">
+  <link rel="stylesheet" href="../2026-08-05-navbar/navbar.css">
+  <link rel="stylesheet" href="../2026-08-05-ghost-button/ghost-button.css">
+  <link rel="stylesheet" href="../2026-08-05-organic-glow/organic-glow.css">
+  <link rel="stylesheet" href="../2026-08-05-hero-text/hero-text.css">
+  <link rel="stylesheet" href="landing-page.css">
+</head>
+<body class="cg-page">
+  <header class="cg-navbar">
+    <a class="cg-navbar__brand" href="#">
+      <span class="cg-navbar__brand-light">Chris</span>
+      <span class="cg-navbar__brand-bold">Gerber</span>
+    </a>
+
+    <a class="cg-navbar__mark" href="#" aria-label="Home">
+      <svg class="cg-navbar__logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path
+          d="M16 4C12 4 9 8 9 12c0 3 2 5 4 6-3 1-5 4-5 7 0 4 3 7 7 7s7-3 7-7c0-3-2-6-5-7 2-1 4-3 4-6 0-4-3-8-7-8z"
+          fill="var(--color-primary)"
+        />
+      </svg>
+    </a>
+
+    <nav class="cg-navbar__nav" aria-label="Hauptnavigation">
+      <a class="cg-navbar__link" href="#">Projekte</a>
+      <a class="cg-navbar__link" href="#">Profil</a>
+      <a class="cg-navbar__link" href="#">Experimente</a>
+      <a class="cg-navbar__link" href="#">Kontakt</a>
+    </nav>
+  </header>
+
+  <main class="cg-landing">
+    <div class="cg-landing__content">
+      <section class="cg-hero-text">
+        <h1 class="cg-hero-text__title">
+          Ich gestalte Digitale Lösungen mit Design und KI
+        </h1>
+        <p class="cg-hero-text__subtitle">
+          Als UX-Designer und KI-Enthusiast helfe ich Unternehmen, digitale Produkte
+          zu entwickeln, die Nutzer begeistern und Geschäftsziele erreichen.
+        </p>
+        <div class="cg-hero-text__actions">
+          <a class="cg-ghost-btn" href="#">Projekte entdecken</a>
+        </div>
+      </section>
+
+      <div class="cg-hero-visual" aria-hidden="true">
+        <div class="cg-glow cg-glow--accent cg-glow--cream cg-glow--xl cg-hero-visual__glow"></div>
+        <div class="cg-hero-visual__portrait">
+          <div class="cg-hero-visual__placeholder">
+            <span>Portrait</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cg-hero-text cg-hero-text--echo cg-landing__echo">
+        <p class="cg-hero-text__subtitle">
+          Als UX-Designer und KI-Enthusiast helfe ich Unternehmen, digitale Produkte
+          zu entwickeln, die Nutzer begeistern und Geschäftsziele erreichen.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="cg-landing__footer">
+  <p>
+      <a href="../../index.html">← Zur Galerie</a>
+      · Design Agent Lab Run 1 · 2026-08-05
+    </p>
+  </footer>
+</body>
+</html>

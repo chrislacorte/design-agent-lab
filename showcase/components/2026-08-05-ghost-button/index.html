@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghost Button — Chris Gerber Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../tokens/design-tokens.css">
+  <link rel="stylesheet" href="ghost-button.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: var(--spacing-xl);
+      font-family: var(--font-family-base);
+      color: var(--color-text);
+      background: var(--color-background);
+    }
+
+    .demo-section {
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .demo-label {
+      margin-bottom: var(--spacing-md);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+  </style>
+</head>
+<body>
+  <section class="demo-section">
+    <p class="demo-label">Ghost Button — Pill</p>
+    <div class="demo-row">
+      <a class="cg-ghost-btn" href="#">Projekte entdecken</a>
+      <button class="cg-ghost-btn" type="button">Kontakt aufnehmen</button>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <p class="demo-label">Ghost Button — Small</p>
+    <div class="demo-row">
+      <a class="cg-ghost-btn cg-ghost-btn--sm" href="#">Mehr erfahren</a>
+    </div>
+  </section>
+
+  <section class="demo-section" style="background: var(--color-background-dark); padding: var(--spacing-xl); border-radius: var(--radius-lg);">
+    <p class="demo-label" style="color: #aaa;">Ghost Button — auf Dark</p>
+    <div class="demo-row">
+      <a class="cg-ghost-btn cg-ghost-btn--on-dark" href="#">Projekte entdecken</a>
+    </div>
+  </section>
+
+  <p style="margin-top: var(--spacing-xl); font-size: var(--font-size-sm); color: var(--color-text-muted);">
+    <a href="../../index.html">← Zur Galerie</a>
+  </p>
+</body>
+</html>
