@@ -1,0 +1,47 @@
+/**
+ * Ghost Button — Chris Gerber Design System
+ * Wiederverwendbar: Klassen cg-ghost-btn*
+ */
+
+.cg-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.75rem;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  color: var(--color-text);
+  text-decoration: none;
+  background: transparent;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.cg-ghost-btn:hover,
+.cg-ghost-btn:focus-visible {
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  box-shadow: var(--shadow-glow-soft);
+  outline: none;
+}
+
+.cg-ghost-btn--sm {
+  padding: 0.5rem 1.25rem;
+  font-size: var(--font-size-sm);
+}
+
+.cg-ghost-btn--on-dark {
+  color: #fdfbf4;
+  border-color: var(--color-primary);
+}
+
+.cg-ghost-btn--on-dark:hover,
+.cg-ghost-btn--on-dark:focus-visible {
+  background: color-mix(in srgb, var(--color-primary) 20%, transparent);
+}

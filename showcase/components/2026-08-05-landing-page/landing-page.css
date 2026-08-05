@@ -1,0 +1,167 @@
+/**
+ * Landing Page Layout — Chris Gerber Design System
+ * Kombiniert Navbar, Hero Text, Organic Glow und Hero Visual.
+ */
+
+.cg-page {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+.cg-landing {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-md) var(--layout-padding) var(--spacing-3xl);
+}
+
+.cg-landing__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--spacing-xl);
+  align-items: center;
+  min-height: calc(100vh - 10rem);
+}
+
+.cg-landing__content > .cg-hero-text {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: var(--spacing-2xl);
+}
+
+.cg-hero-visual {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  pointer-events: none;
+}
+
+.cg-hero-visual__glow {
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+  opacity: 0.85;
+}
+
+.cg-hero-visual__portrait {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 380px);
+  margin-top: var(--spacing-lg);
+}
+
+.cg-hero-visual__placeholder {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 3 / 4;
+  max-height: 480px;
+  background:
+  linear-gradient(
+    180deg,
+    #94b8d4 0%,
+    #6a9bc4 30%,
+    #4a7ba8 60%,
+    transparent 100%
+  );
+  border-radius: var(--radius-lg);
+  position: relative;
+}
+
+.cg-hero-visual__placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 55%,
+    color-mix(in srgb, var(--color-background) 40%, transparent) 75%,
+    var(--color-background) 100%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.cg-hero-visual__placeholder span {
+  position: relative;
+  z-index: 1;
+  padding: var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cg-landing__echo {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  align-self: end;
+  max-width: 28ch;
+  padding-bottom: var(--spacing-xl);
+}
+
+.cg-landing__footer {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-lg) var(--layout-padding);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.cg-landing__footer a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.cg-landing__footer a:hover {
+  color: var(--color-primary);
+}
+
+@media (max-width: 900px) {
+  .cg-landing__content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    min-height: auto;
+  }
+
+  .cg-landing__content > .cg-hero-text {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    padding-bottom: 0;
+  }
+
+  .cg-hero-visual {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 320px;
+  }
+
+  .cg-hero-visual__glow {
+    left: 50%;
+  }
+
+  .cg-landing__echo {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .cg-hero-visual__portrait {
+    width: min(100%, 280px);
+  }
+}

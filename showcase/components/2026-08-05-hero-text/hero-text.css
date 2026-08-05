@@ -1,0 +1,44 @@
+/**
+ * Hero Text Block — Chris Gerber Design System
+ * Wiederverwendbar: Klassen cg-hero-text*
+ */
+
+.cg-hero-text {
+  max-width: 36ch;
+  padding: var(--spacing-xl) 0;
+}
+
+.cg-hero-text__title {
+  margin: 0 0 var(--spacing-lg);
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text);
+}
+
+.cg-hero-text__subtitle {
+  margin: 0 0 var(--spacing-xl);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-base);
+  color: var(--color-text-muted);
+  max-width: 42ch;
+}
+
+.cg-hero-text__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+/* Echo variant — smaller repeated subtext (portfolio layout) */
+.cg-hero-text--echo {
+  max-width: 28ch;
+  padding: 0;
+}
+
+.cg-hero-text--echo .cg-hero-text__subtitle {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}

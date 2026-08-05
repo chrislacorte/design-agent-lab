@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organic Glow — Chris Gerber Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../tokens/design-tokens.css">
+  <link rel="stylesheet" href="organic-glow.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: var(--spacing-xl);
+      font-family: var(--font-family-base);
+      color: var(--color-text);
+      background: var(--color-background);
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .demo-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+      border-radius: var(--radius-lg);
+      position: relative;
+    }
+
+    .demo-tile--cream {
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+    }
+
+    .demo-tile--dark {
+      background: var(--color-background-dark);
+    }
+
+    .demo-label {
+      margin-bottom: var(--spacing-md);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .demo-section {
+      margin-bottom: var(--spacing-2xl);
+    }
+  </style>
+</head>
+<body>
+  <section class="demo-section">
+    <p class="demo-label">Organic Glow — Varianten</p>
+    <div class="demo-grid">
+      <div class="demo-tile demo-tile--cream">
+        <div class="cg-glow cg-glow--pinwheel cg-glow--cream" aria-hidden="true"></div>
+      </div>
+      <div class="demo-tile demo-tile--dark">
+        <div class="cg-glow cg-glow--pinwheel cg-glow--dark" aria-hidden="true"></div>
+      </div>
+      <div class="demo-tile demo-tile--cream">
+        <div class="cg-glow cg-glow--flower cg-glow--cream" aria-hidden="true"></div>
+      </div>
+      <div class="demo-tile demo-tile--dark">
+        <div class="cg-glow cg-glow--flower cg-glow--dark cg-glow--animated" aria-hidden="true"></div>
+      </div>
+      <div class="demo-tile demo-tile--cream">
+        <div class="cg-glow cg-glow--accent cg-glow--cream" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <p style="font-size: var(--font-size-sm); color: var(--color-text-muted);">
+    <a href="../../index.html">← Zur Galerie</a>
+  </p>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero Text — Chris Gerber Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../tokens/design-tokens.css">
+  <link rel="stylesheet" href="../2026-08-05-ghost-button/ghost-button.css">
+  <link rel="stylesheet" href="hero-text.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: var(--spacing-xl) var(--layout-padding);
+      font-family: var(--font-family-base);
+      color: var(--color-text);
+      background: var(--color-background);
+    }
+
+    .demo-label {
+      margin-bottom: var(--spacing-lg);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+  <p class="demo-label">Komponente — Hero Text Block</p>
+
+  <section class="cg-hero-text">
+    <h1 class="cg-hero-text__title">
+      Ich gestalte Digitale Lösungen mit Design und KI
+    </h1>
+    <p class="cg-hero-text__subtitle">
+      Als UX-Designer und KI-Enthusiast helfe ich Unternehmen, digitale Produkte
+      zu entwickeln, die Nutzer begeistern und Geschäftsziele erreichen.
+    </p>
+    <div class="cg-hero-text__actions">
+      <a class="cg-ghost-btn" href="#">Projekte entdecken</a>
+    </div>
+  </section>
+
+  <p style="margin-top: var(--spacing-2xl); font-size: var(--font-size-sm); color: var(--color-text-muted);">
+    <a href="../../index.html">← Zur Galerie</a>
+  </p>
+</body>
+</html>

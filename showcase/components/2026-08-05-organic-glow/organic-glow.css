@@ -1,0 +1,166 @@
+/**
+ * Organic Glow Graphic — Chris Gerber Design System
+ * Wiederverwendbare dekorative Grafiken mit organischen Pinwheel-/Blütenformen.
+ *
+ * Varianten:
+ *   cg-glow--pinwheel  — 4-fach Pinwheel
+ *   cg-glow--flower    — 8-fach Sunburst
+ *   cg-glow--accent    — Hero-X / 4 große Blätter
+ *   cg-glow--cream     — soft auf hellem Grund
+ *   cg-glow--dark      — leuchtend auf dunklem Grund
+ *   cg-glow--animated  — langsame Rotation
+ */
+
+.cg-glow {
+  position: relative;
+  width: min(100%, 160px);
+  height: min(100%, 160px);
+  flex-shrink: 0;
+}
+
+.cg-glow::before,
+.cg-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+/* Pinwheel — 4 curved petals via conic gradient layers */
+.cg-glow--pinwheel::before {
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 213, 79, 0.9) 0deg 60deg,
+    transparent 60deg 90deg,
+    rgba(245, 166, 35, 0.85) 90deg 150deg,
+    transparent 150deg 180deg,
+    rgba(232, 148, 26, 0.8) 180deg 240deg,
+    transparent 240deg 270deg,
+    rgba(199, 62, 29, 0.75) 270deg 330deg,
+    transparent 330deg 360deg
+  );
+  filter: blur(6px);
+  transform: rotate(15deg);
+}
+
+.cg-glow--pinwheel::after {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 213, 79, 0.6) 0%,
+    rgba(245, 166, 35, 0.3) 40%,
+    transparent 70%
+  );
+  filter: blur(12px);
+}
+
+/* Flower — denser sunburst */
+.cg-glow--flower::before {
+  background: conic-gradient(
+    from 0deg,
+    #ffd54f 0deg 20deg,
+    transparent 20deg 35deg,
+    #f5a623 35deg 55deg,
+    transparent 55deg 70deg,
+    #e8941a 70deg 90deg,
+    transparent 90deg 105deg,
+    #c73e1d 105deg 125deg,
+    transparent 125deg 140deg,
+    #ffd54f 140deg 160deg,
+    transparent 160deg 175deg,
+    #f5a623 175deg 195deg,
+    transparent 195deg 210deg,
+    #e8941a 210deg 230deg,
+    transparent 230deg 245deg,
+    #c73e1d 245deg 265deg,
+    transparent 265deg 280deg,
+    #ffd54f 280deg 300deg,
+    transparent 300deg 315deg,
+    #f5a623 315deg 335deg,
+    transparent 335deg 350deg,
+    #e8941a 350deg 360deg
+  );
+  filter: blur(4px);
+}
+
+.cg-glow--flower::after {
+  background: radial-gradient(circle, rgba(255, 213, 79, 0.5) 0%, transparent 55%);
+  filter: blur(16px);
+  transform: scale(1.2);
+}
+
+/* Accent — large X / 4 overlapping petals for hero */
+.cg-glow--accent {
+  width: min(100%, 280px);
+  height: min(100%, 280px);
+}
+
+.cg-glow--accent::before {
+  background:
+    radial-gradient(ellipse 45% 70% at 30% 30%, rgba(245, 166, 35, 0.85) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 70% at 70% 30%, rgba(232, 148, 26, 0.8) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 70% at 30% 70%, rgba(199, 62, 29, 0.75) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 70% at 70% 70%, rgba(255, 213, 79, 0.85) 0%, transparent 70%);
+  filter: blur(20px);
+  transform: rotate(45deg);
+}
+
+.cg-glow--accent::after {
+  background: radial-gradient(circle, rgba(245, 166, 35, 0.4) 0%, transparent 60%);
+  filter: blur(30px);
+  transform: scale(1.1);
+}
+
+/* Theme modifiers */
+.cg-glow--cream::before,
+.cg-glow--cream::after {
+  opacity: 0.75;
+}
+
+.cg-glow--dark::before {
+  opacity: 1;
+  filter: blur(6px) brightness(1.1);
+}
+
+.cg-glow--dark::after {
+  opacity: 1;
+  filter: blur(14px) brightness(1.15);
+}
+
+.cg-glow--dark.cg-glow--flower::before {
+  filter: blur(4px) brightness(1.2);
+  box-shadow: 0 0 40px rgba(245, 166, 35, 0.5);
+}
+
+/* Animation */
+.cg-glow--animated::before {
+  animation: cg-glow-spin 24s linear infinite;
+}
+
+.cg-glow--animated::after {
+  animation: cg-glow-spin 30s linear infinite reverse;
+}
+
+@keyframes cg-glow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Size utilities */
+.cg-glow--sm {
+  width: 80px;
+  height: 80px;
+}
+
+.cg-glow--lg {
+  width: 320px;
+  height: 320px;
+}
+
+.cg-glow--xl {
+  width: 480px;
+  height: 480px;
+}
