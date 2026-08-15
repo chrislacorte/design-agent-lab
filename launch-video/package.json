@@ -1,0 +1,22 @@
+{
+  "name": "cursor-launch-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cursor launch video built with Remotion",
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render src/index.ts CursorLaunch out/cursor-launch.mp4",
+    "preview": "remotion preview src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.286",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "^4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "typescript": "^5.8.3"
+  }
+}
