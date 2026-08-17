@@ -1,49 +1,76 @@
-# Design Agent Lab
+# Mac App Agent Lab
 
-Ein Test-Setup für **Cursor Cloud Agents**: Du gibst Design-Vorgaben (Bild oder Text), der Agent hält deinen Stil in `STYLE.md` fest und setzt wiederholt Frontend-Komponenten im Showcase um — nachvollziehbar in Git, nicht als Black Box.
+Ein **Mac-Desktop-Superagent**-Setup für Cursor Cloud Agents: Du gibst eine App-Idee (+ optional Designbeispiel), spezialisierte SubAgents verfeinern, designen und bauen — du feinjustierst nur über `FEEDBACK.md`.
+
+## Hybrid-Architektur
+
+| Schicht | Plattform | Aufgabe |
+|---------|-----------|---------|
+| Cloud Agent | Linux (Cursor VM) | PRD, Design-Tokens, SwiftUI-Code |
+| GitHub Actions | `macos-latest` | Build, Tests, Artefakte |
+| Local Agent | Dein Mac | Simulator, Signing, App Store |
+
+Details: [`spec/BUILD-SURFACE.md`](spec/BUILD-SURFACE.md)
 
 ## Was der Agent macht
 
-1. Liest `STYLE.md` und `tokens/design-tokens.css`
-2. Implementiert dein neues Design in `showcase/components/`
-3. Ergänzt `STYLE.md` nur mit **neuen, wiedererkennbaren Mustern**
-4. Verlinkt die Komponente in `showcase/index.html`
-5. Startet den Dev-Server, macht Screenshots und liefert einen Branch oder PR
+1. Liest `FEEDBACK.md`, `spec/`, `prd/`, `tokens/`
+2. Product → Design → Architect → SwiftUI → QA (SubAgents)
+3. Committet auf `cursor/*` Branches
+4. CI baut auf macOS (`macos-build.yml`)
+5. Du reviewst Ergebnis und trägst Feedback ein
 
 ## Schnellstart
 
 | Schritt | Dokument |
 |---------|----------|
-| **Ohne GitHub — Local Agent testen** | [LOCAL-TEST.md](./LOCAL-TEST.md) |
-| GitHub, Cloud Environment, Cloud Runs | [SETUP.md](./SETUP.md) |
-| Copy-Paste-Prompts für Run 1–3 | [AGENT-PROMPTS.md](./AGENT-PROMPTS.md) |
-| Optional: tägliche Automation | [AUTOMATION.md](./AUTOMATION.md) |
+| Agent-Anweisungen | [AGENTS.md](./AGENTS.md) |
+| Copy-Paste-Prompts | [AGENT-PROMPTS.md](./AGENT-PROMPTS.md) |
+| Cloud Environment Setup | [SETUP.md](./SETUP.md) |
+| Webhook-Automation | [AUTOMATION.md](./AUTOMATION.md) |
+| Release / App Store | [metadata/quicknote/RELEASE-CHECKLIST.md](./metadata/quicknote/RELEASE-CHECKLIST.md) |
 
 ## Projektstruktur
 
 ```
-design-agent-lab/
-├── STYLE.md              # Wachsendes Stil-Profil (vom Agent gepflegt)
-├── showcase/
-│   ├── index.html        # Galerie aller Umsetzungen
-│   └── components/       # Jede Aufgabe = neuer Ordner (YYYY-MM-DD-name/)
+mac-app-agent-lab/
+├── AGENTS.md                 # Orchestrator + SubAgent-Regeln
+├── AGENT-PROMPTS.md          # Copy-Paste für Runs
+├── FEEDBACK.md               # Deine Feinjustierung
+├── spec/
+│   ├── APP.md                # App-Typ, Architektur
+│   ├── ACCEPTANCE.md         # Definition of Done
+│   └── BUILD-SURFACE.md      # Hybrid Build-Strategie
+├── prd/
+│   └── quicknote.md          # Pilot-PRD
 ├── tokens/
-│   └── design-tokens.css # CSS-Variablen aus deinem Stil
-└── .cursor/
-    └── environment.json  # Cloud-VM: npm install beim Start
+│   ├── Colors.swift
+│   └── Typography.swift
+├── apps/
+│   └── QuickNote/            # Pilot Menu-Bar-App
+├── metadata/                 # App Store Metadaten
+├── fastlane/                 # Signierung + Notarisierung
+└── .github/workflows/
+    └── macos-build.yml
 ```
 
-## Lokal starten
+## Pilot-App: QuickNote
+
+Menu-Bar-App für schnelle Notizen. Öffne `apps/QuickNote/QuickNote.xcodeproj` in Xcode auf deinem Mac.
 
 ```bash
-npm install
-npm run dev
+# Lokal bauen (auf Mac)
+cd apps/QuickNote
+xcodebuild -scheme QuickNote -destination 'platform=macOS' build test
 ```
 
-Öffne [http://localhost:5173/showcase/](http://localhost:5173/showcase/) — zunächst mit leerem Zustand „Noch keine Komponenten“.
+## CI
+
+Jeder Push auf `main` oder `cursor/**` triggert den macOS-Build auf GitHub Actions.
 
 ## Nächste Schritte
 
-1. GitHub mit Cursor verbinden und dieses Repo pushen → siehe [SETUP.md](./SETUP.md) Phase 0
-2. Cloud Environment anlegen → [SETUP.md](./SETUP.md) Phase 1
-3. Ersten Cloud-Agent-Run starten → [AGENT-PROMPTS.md](./AGENT-PROMPTS.md) Run 1
+1. Repo pushen → GitHub Actions aktivieren
+2. Cloud Environment anlegen → [SETUP.md](./SETUP.md)
+3. Ersten Agent-Run mit [AGENT-PROMPTS.md](./AGENT-PROMPTS.md) starten
+4. Optional: Webhook-Automation → [AUTOMATION.md](./AUTOMATION.md)
