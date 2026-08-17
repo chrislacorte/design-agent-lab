@@ -1,6 +1,6 @@
 # Feedback — Feinjustierung
 
-Trage hier deine Änderungswünsche ein. Der Orchestrator-Agent liest diese Datei zu Beginn jedes Runs.
+Trage hier deine Änderungswünsche nach dem FocusGarden-Test ein.
 
 ## Format
 
@@ -11,19 +11,18 @@ Trage hier deine Änderungswünsche ein. Der Orchestrator-Agent liest diese Date
 
 **Änderungen:**
 - Punkt 1
-- Punkt 2
-
-**Optional:** Screenshot-URL oder Figma-Link
 ```
 
 ---
 
-## Beispiel (Pilot abgeschlossen)
+## 2026-08-17 — FocusGarden Erstbuild
 
-**Status:** erledigt
+**Status:** offen
 
-**Änderungen:**
-- Pilot Menu-Bar-App QuickNote implementiert
-- CI-Workflow grün auf macos-latest
+**Zum Testen:**
+1. `apps/FocusGarden/FocusGarden.xcodeproj` in Xcode öffnen
+2. Tab Fokus: Timer starten, Projekt wählen
+3. Tab Garten: Items platzieren
+4. Tab Projekte: Projekte und Kategorien verwalten
 
-**Nächste Idee:** Trage hier deine nächste App-Idee ein.
+**Feedback hier eintragen:**

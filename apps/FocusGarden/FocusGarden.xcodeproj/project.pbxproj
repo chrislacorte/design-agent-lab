@@ -1,0 +1,498 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000000000000000000101 /* FocusGardenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* FocusGardenApp.swift */; };
+		B10000000000000000000102 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* MainTabView.swift */; };
+		B10000000000000000000103 /* Project.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* Project.swift */; };
+		B10000000000000000000104 /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* Category.swift */; };
+		B10000000000000000000105 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* FocusSession.swift */; };
+		B10000000000000000000106 /* GardenItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* GardenItem.swift */; };
+		B10000000000000000000107 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* AppSettings.swift */; };
+		B10000000000000000000108 /* PointsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* PointsCalculator.swift */; };
+		B10000000000000000000109 /* TimeFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* TimeFormatting.swift */; };
+		B1000000000000000000010A /* GlassStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000A /* GlassStyles.swift */; };
+		B1000000000000000000010B /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000B /* Colors.swift */; };
+		B1000000000000000000010C /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000C /* Typography.swift */; };
+		B1000000000000000000010D /* FocusTimerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000D /* FocusTimerController.swift */; };
+		B1000000000000000000010E /* FocusTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000E /* FocusTabView.swift */; };
+		B1000000000000000000010F /* CircularTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000F /* CircularTimerView.swift */; };
+		B10000000000000000000110 /* GardenTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000010 /* GardenTabView.swift */; };
+		B10000000000000000000111 /* ProjectsTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000011 /* ProjectsTabView.swift */; };
+		B10000000000000000000112 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000012 /* Assets.xcassets */; };
+		B10000000000000000000113 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000013 /* PrivacyInfo.xcprivacy */; };
+		B10000000000000000000114 /* FocusGardenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000014 /* FocusGardenTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B10000000000000000000201 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B10000000000000000000F01 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FG00000000000000000002;
+			remoteInfo = FocusGarden;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000001 /* FocusGardenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusGardenApp.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* Project.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Project.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
+		B10000000000000000000005 /* FocusSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSession.swift; sourceTree = "<group>"; };
+		B10000000000000000000006 /* GardenItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenItem.swift; sourceTree = "<group>"; };
+		B10000000000000000000007 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		B10000000000000000000008 /* PointsCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointsCalculator.swift; sourceTree = "<group>"; };
+		B10000000000000000000009 /* TimeFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeFormatting.swift; sourceTree = "<group>"; };
+		B1000000000000000000000A /* GlassStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassStyles.swift; sourceTree = "<group>"; };
+		B1000000000000000000000B /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		B1000000000000000000000C /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		B1000000000000000000000D /* FocusTimerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTimerController.swift; sourceTree = "<group>"; };
+		B1000000000000000000000E /* FocusTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTabView.swift; sourceTree = "<group>"; };
+		B1000000000000000000000F /* CircularTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularTimerView.swift; sourceTree = "<group>"; };
+		B10000000000000000000010 /* GardenTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenTabView.swift; sourceTree = "<group>"; };
+		B10000000000000000000011 /* ProjectsTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectsTabView.swift; sourceTree = "<group>"; };
+		B10000000000000000000012 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B10000000000000000000013 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B10000000000000000000014 /* FocusGardenTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusGardenTests.swift; sourceTree = "<group>"; };
+		B10000000000000000000015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000000000000000000016 /* FocusGarden.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FocusGarden.entitlements; sourceTree = "<group>"; };
+		B10000000000000000000017 /* FocusGarden.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FocusGarden.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000018 /* FocusGardenTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FocusGardenTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B10000000000000000000301 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000302 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B10000000000000000000401 = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000402 /* FocusGarden */,
+				B10000000000000000000403 /* FocusGardenTests */,
+				B10000000000000000000404 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B10000000000000000000402 /* FocusGarden */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000001 /* FocusGardenApp.swift */,
+				B10000000000000000000002 /* MainTabView.swift */,
+				B10000000000000000000405 /* Models */,
+				B10000000000000000000406 /* Services */,
+				B10000000000000000000407 /* Components */,
+				B10000000000000000000408 /* DesignTokens */,
+				B10000000000000000000409 /* ViewModels */,
+				B1000000000000000000040A /* Views */,
+				B10000000000000000000012 /* Assets.xcassets */,
+				B10000000000000000000013 /* PrivacyInfo.xcprivacy */,
+				B10000000000000000000015 /* Info.plist */,
+				B10000000000000000000016 /* FocusGarden.entitlements */,
+			);
+			path = FocusGarden;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000403 /* FocusGardenTests */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000014 /* FocusGardenTests.swift */,
+			);
+			path = FocusGardenTests;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000404 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000017 /* FocusGarden.app */,
+				B10000000000000000000018 /* FocusGardenTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000405 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000003 /* Project.swift */,
+				B10000000000000000000004 /* Category.swift */,
+				B10000000000000000000005 /* FocusSession.swift */,
+				B10000000000000000000006 /* GardenItem.swift */,
+				B10000000000000000000007 /* AppSettings.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000406 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000008 /* PointsCalculator.swift */,
+				B10000000000000000000009 /* TimeFormatting.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000407 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B1000000000000000000000A /* GlassStyles.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000408 /* DesignTokens */ = {
+			isa = PBXGroup;
+			children = (
+				B1000000000000000000000B /* Colors.swift */,
+				B1000000000000000000000C /* Typography.swift */,
+			);
+			path = DesignTokens;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000409 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				B1000000000000000000000D /* FocusTimerController.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		B1000000000000000000040A /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B1000000000000000000040B /* Focus */,
+				B1000000000000000000040C /* Garden */,
+				B1000000000000000000040D /* Projects */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		B1000000000000000000040B /* Focus */ = {
+			isa = PBXGroup;
+			children = (
+				B1000000000000000000000E /* FocusTabView.swift */,
+				B1000000000000000000000F /* CircularTimerView.swift */,
+			);
+			path = Focus;
+			sourceTree = "<group>";
+		};
+		B1000000000000000000040C /* Garden */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000010 /* GardenTabView.swift */,
+			);
+			path = Garden;
+			sourceTree = "<group>";
+		};
+		B1000000000000000000040D /* Projects */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000011 /* ProjectsTabView.swift */,
+			);
+			path = Projects;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FG00000000000000000002 /* FocusGarden */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000000000000000000C02 /* Build configuration list for PBXNativeTarget "FocusGarden" */;
+			buildPhases = (
+				B10000000000000000000501 /* Sources */,
+				B10000000000000000000301 /* Frameworks */,
+				B10000000000000000000502 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FocusGarden;
+			productName = FocusGarden;
+			productReference = B10000000000000000000017 /* FocusGarden.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FG00000000000000000003 /* FocusGardenTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000000000000000000C03 /* Build configuration list for PBXNativeTarget "FocusGardenTests" */;
+			buildPhases = (
+				B10000000000000000000503 /* Sources */,
+				B10000000000000000000302 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B10000000000000000000601 /* PBXTargetDependency */,
+			);
+			name = FocusGardenTests;
+			productName = FocusGardenTests;
+			productReference = B10000000000000000000018 /* FocusGardenTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B10000000000000000000F01 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					FG00000000000000000002 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					FG00000000000000000003 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = FG00000000000000000002;
+					};
+				};
+			};
+			buildConfigurationList = B10000000000000000000C01 /* Build configuration list for PBXProject "FocusGarden" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				Base,
+			);
+			mainGroup = B10000000000000000000401;
+			productRefGroup = B10000000000000000000404 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FG00000000000000000002 /* FocusGarden */,
+				FG00000000000000000003 /* FocusGardenTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B10000000000000000000502 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000112 /* Assets.xcassets in Resources */,
+				B10000000000000000000113 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B10000000000000000000501 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000101 /* FocusGardenApp.swift in Sources */,
+				B10000000000000000000102 /* MainTabView.swift in Sources */,
+				B10000000000000000000103 /* Project.swift in Sources */,
+				B10000000000000000000104 /* Category.swift in Sources */,
+				B10000000000000000000105 /* FocusSession.swift in Sources */,
+				B10000000000000000000106 /* GardenItem.swift in Sources */,
+				B10000000000000000000107 /* AppSettings.swift in Sources */,
+				B10000000000000000000108 /* PointsCalculator.swift in Sources */,
+				B10000000000000000000109 /* TimeFormatting.swift in Sources */,
+				B1000000000000000000010A /* GlassStyles.swift in Sources */,
+				B1000000000000000000010B /* Colors.swift in Sources */,
+				B1000000000000000000010C /* Typography.swift in Sources */,
+				B1000000000000000000010D /* FocusTimerController.swift in Sources */,
+				B1000000000000000000010E /* FocusTabView.swift in Sources */,
+				B1000000000000000000010F /* CircularTimerView.swift in Sources */,
+				B10000000000000000000110 /* GardenTabView.swift in Sources */,
+				B10000000000000000000111 /* ProjectsTabView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000503 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000114 /* FocusGardenTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B10000000000000000000601 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FG00000000000000000002 /* FocusGarden */;
+			targetProxy = B10000000000000000000201 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B10000000000000000000B01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B10000000000000000000B02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		B10000000000000000000B03 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = FocusGarden/FocusGarden.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FocusGarden/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.macappagentlab.FocusGarden;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B10000000000000000000B04 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = FocusGarden/FocusGarden.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FocusGarden/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.macappagentlab.FocusGarden;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B10000000000000000000B05 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.macappagentlab.FocusGardenTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FocusGarden.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FocusGarden";
+			};
+			name = Debug;
+		};
+		B10000000000000000000B06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.macappagentlab.FocusGardenTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FocusGarden.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FocusGarden";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B10000000000000000000C01 /* Build configuration list for PBXProject "FocusGarden" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000B01 /* Debug */,
+				B10000000000000000000B02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10000000000000000000C02 /* Build configuration list for PBXNativeTarget "FocusGarden" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000B03 /* Debug */,
+				B10000000000000000000B04 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10000000000000000000C03 /* Build configuration list for PBXNativeTarget "FocusGardenTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000B05 /* Debug */,
+				B10000000000000000000B06 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B10000000000000000000F01 /* Project object */;
+}

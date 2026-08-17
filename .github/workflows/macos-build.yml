@@ -10,13 +10,21 @@ on:
       - main
   workflow_dispatch:
 
-defaults:
-  run:
-    working-directory: apps/QuickNote
-
 jobs:
   build-and-test:
     runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: QuickNote
+            directory: apps/QuickNote
+          - app: FocusGarden
+            directory: apps/FocusGarden
+
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
 
     steps:
       - name: Checkout
@@ -28,11 +36,11 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
-      - name: Build and test QuickNote
+      - name: Build and test ${{ matrix.app }}
         run: |
           xcodebuild \
-            -project QuickNote.xcodeproj \
-            -scheme QuickNote \
+            -project ${{ matrix.app }}.xcodeproj \
+            -scheme ${{ matrix.app }} \
             -destination 'platform=macOS' \
             -configuration Debug \
             -derivedDataPath build/DerivedData \
@@ -43,8 +51,8 @@ jobs:
       - name: Build Release for artifact
         run: |
           xcodebuild \
-            -project QuickNote.xcodeproj \
-            -scheme QuickNote \
+            -project ${{ matrix.app }}.xcodeproj \
+            -scheme ${{ matrix.app }} \
             -destination 'platform=macOS' \
             -configuration Release \
             -derivedDataPath build/DerivedData \
@@ -55,14 +63,14 @@ jobs:
       - name: Upload app bundle
         uses: actions/upload-artifact@v4
         with:
-          name: QuickNote-app
-          path: apps/QuickNote/build/DerivedData/Build/Products/Release/QuickNote.app
+          name: ${{ matrix.app }}-app
+          path: ${{ matrix.directory }}/build/DerivedData/Build/Products/Release/${{ matrix.app }}.app
           if-no-files-found: error
 
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-results
-          path: apps/QuickNote/build/DerivedData/Logs/Test/
+          name: ${{ matrix.app }}-test-results
+          path: ${{ matrix.directory }}/build/DerivedData/Logs/Test/
           if-no-files-found: ignore

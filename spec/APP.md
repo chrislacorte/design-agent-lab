@@ -1,49 +1,59 @@
-# App-Spezifikation — QuickNote (Pilot)
+# App-Spezifikation — FocusGarden
 
 ## App-Typ
 
-**Menu-Bar-App** (`MenuBarExtra`)
+**Vollwertige Mac-App** (`WindowGroup`, Dock-Icon)
 
-- Erscheint nur in der macOS-Menüleiste (Top Bar)
-- Kein Dock-Icon (`LSUIElement = true`)
-- Kompakte Popover-UI
+- Hauptfenster mit `TabView` (3 Tabs)
+- Mindestfenster: 900×640 pt
 
 ## Zielplattform
 
 | Eigenschaft | Wert |
 |-------------|------|
 | Plattform | macOS |
-| Mindestversion | macOS 14.0 (Sonoma) |
-| Sprache UI | Deutsch (primär) |
+| Mindestversion | macOS 15.0 (SwiftData) |
+| Liquid Glass | macOS 26+ mit Material-Fallback |
+| Sprache UI | Deutsch |
 | Distribution | Mac App Store (Ziel) |
 
 ## Architektur
 
 ```
-QuickNote/
-├── QuickNoteApp.swift      # @main, MenuBarExtra
-├── ContentView.swift       # Popover-UI
-├── QuickNoteViewModel.swift
-├── Models/Note.swift
-├── Services/NoteStore.swift  # UserDefaults-Persistenz
-└── DesignTokens/           # Spiegelt tokens/ (vom Design-Agent gepflegt)
+FocusGarden/
+├── FocusGardenApp.swift       # @main, WindowGroup, SwiftData container
+├── MainTabView.swift          # TabView: Fokus, Garten, Projekte
+├── Models/                    # SwiftData @Model
+│   ├── Project.swift
+│   ├── Category.swift
+│   ├── FocusSession.swift
+│   ├── GardenItem.swift
+│   └── AppSettings.swift
+├── Services/
+│   ├── PointsCalculator.swift
+│   └── TimeFormatting.swift
+├── Views/
+│   ├── Focus/FocusTabView.swift
+│   ├── Focus/CircularTimerView.swift
+│   ├── Garden/GardenTabView.swift
+│   └── Projects/ProjectsTabView.swift
+├── Components/
+│   └── GlassStyles.swift    # Liquid Glass + Fallback
+└── DesignTokens/
 ```
+
+## Design
+
+- **Liquid Glass** auf macOS 26: `glassEffect`, `GlassEffectContainer`, `.buttonStyle(.glass)`
+- Fallback: `.ultraThinMaterial` auf macOS 15–25
+- Native `TabView`, SF Symbols, system adaptive colors
 
 ## Entitlements
 
-- App Sandbox: **aktiv**
-- User Selected Files: nicht benötigt (Pilot)
-- Netzwerk: nicht benötigt (rein offline)
-
-## Nicht-Ziele (Pilot)
-
-- iCloud-Sync
-- Rich Text / Markdown
-- Mehrere Notizen (nur eine Quick-Note)
-- Login / Backend
+- App Sandbox: aktiv
+- Netzwerk: nicht benötigt
 
 ## Verwandte Dateien
 
-- PRD: [`prd/quicknote.md`](../prd/quicknote.md)
+- PRD: [`prd/focusgarden.md`](../prd/focusgarden.md)
 - Akzeptanzkriterien: [`spec/ACCEPTANCE.md`](./ACCEPTANCE.md)
-- Design-Tokens: [`tokens/`](../tokens/)
