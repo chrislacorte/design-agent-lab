@@ -1,0 +1,8 @@
+# Appfile — fastlane App Store Connect configuration
+# Fill in after creating app in App Store Connect
+
+app_identifier("com.macappagentlab.QuickNote")
+apple_id(ENV["APPLE_ID"])
+team_id(ENV["APPLE_TEAM_ID"])
+
+# itc_team_id("") # App Store Connect Team ID if different
