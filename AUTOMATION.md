@@ -1,6 +1,4 @@
-# Optional: Phase 4 — Tägliche Automation
-
-Erst wenn Phase 2–3 (manuelle Runs) sitzen, lohnt sich Automation. Sonst laufen leere Cron-Jobs ohne Design-Input.
+# Automation — Webhook & Ideen-Intake
 
 Dashboard: [cursor.com/automations](https://cursor.com/automations)
 
@@ -8,94 +6,148 @@ Dashboard: [cursor.com/automations](https://cursor.com/automations)
 
 ## Wann Automation sinnvoll ist
 
-- Du lieferst **regelmäßig** neues Design-Material (Bild-URL, Issue, Slack-Nachricht)
-- `STYLE.md` wächst stabil und du willst wiederkehrende Umsetzungen automatisieren
-- Du hast Run 1–2 manuell erfolgreich abgeschlossen
+- Du lieferst **regelmäßig** neue App-Ideen (Text, Screenshot, Figma-Link)
+- `spec/` und `tokens/` sind etabliert
+- Pilot-Loop (QuickNote) manuell erfolgreich durchlaufen
 
 ---
 
-## Variante A: Scheduled (Cron)
-
-| Einstellung | Wert |
-|-------------|------|
-| Trigger | Scheduled — z. B. täglich 9:00 |
-| Repo | `design-agent-lab` |
-| Environment | dein `design-agent-lab` Cloud Environment |
-| Tool **Memories** | An (zusätzlich zu `STYLE.md`) |
-
-**Prompt-Beispiel:**
-
-```
-Prüfe, ob ein neues Design-Input vorliegt (Issue, kommentierter Link oder angehängtes Bild in diesem Thread).
-
-Falls ja:
-1. Lies STYLE.md und tokens/design-tokens.css
-2. Implementiere das Design in showcase/components/YYYY-MM-DD-{name}/
-3. Ergänze STYLE.md nur mit neuen Mustern
-4. Verlinke in showcase/index.html
-5. npm run dev, Screenshot, Commit
-
-Falls kein Input: kurz melden „Kein neues Design — nichts zu tun“ und beenden.
-```
-
-> **Empfehlung:** Scheduled Jobs nur mit klarem Input-Kanal (z. B. GitHub Issue mit Label `design-input`). Ohne Input täglich abbrechen lassen.
-
----
-
-## Variante B: Webhook
+## Variante A: Webhook — Neue App-Idee
 
 | Einstellung | Wert |
 |-------------|------|
 | Trigger | Webhook |
-| Repo | `design-agent-lab` |
-| Memories | An |
+| Repo | `mac-app-agent-lab` (dieses Repo) |
+| Environment | dein Cloud Environment |
+| Memories | An (zusätzlich zu `spec/` + `FEEDBACK.md`) |
 
-**Ablauf:**
-
-1. Automation in Cursor anlegen → Webhook-URL kopieren
-2. Kleine Web-App, Formular oder Shortcut sendet POST an die Webhook-URL
-3. Body enthält z. B. Design-URL und Kurzbriefing
-
-**Beispiel-Payload (Konzept):**
+### Beispiel-Payload
 
 ```json
 {
-  "designUrl": "https://example.com/screens/login-v2.png",
-  "name": "login-v2",
-  "brief": "Login-Screen, dunkler Modus, gleiche Marke wie bisher"
+  "appName": "focus-timer",
+  "idea": "Menu-Bar Pomodoro Timer mit 25/5 Minuten und sanfter Notification",
+  "designUrl": "https://example.com/design.png",
+  "appType": "menu-bar"
 }
 ```
 
-**Prompt-Beispiel für Webhook-Run:**
+### Prompt für Webhook-Run
 
 ```
-Ein neues Design wurde per Webhook übermittelt.
+Neue App-Idee per Webhook:
 
+App-Name: {appName}
+Idee: {idea}
 Design-URL: {designUrl}
-Komponenten-Name: {name}
-Brief: {brief}
+App-Typ: {appType}
 
-Lies STYLE.md und tokens/design-tokens.css. Implementiere unter showcase/components/{heutiges-datum}-{name}/. Ergänze STYLE.md bei Bedarf. Verlinke in showcase/index.html. Dev-Server, Screenshot, Commit.
+Du bist der Orchestrator. Lies AGENTS.md und FEEDBACK.md.
+
+Ablauf:
+1. Product-SubAgent → prd/{appName}.md + spec/ACCEPTANCE.md
+2. Bei neuer App: trage Zusammenfassung in FEEDBACK.md ein, Status „wartet_auf_bestaetigung“
+3. Wenn bestätigt oder appType klar: Design → Architect → SwiftUI → QA
+4. CI muss grün sein (macos-build.yml)
+5. PR erstellen
+
+Committe auf cursor/{appName}-a351.
 ```
 
 ---
 
-## Memories vs. STYLE.md
+## Variante B: Webhook — Feinjustierung (Feedback-Loop)
+
+### Beispiel-Payload
+
+```json
+{
+  "appName": "quicknote",
+  "feedback": "Button 'Löschen' soll rot sein und Bestätigungsdialog zeigen",
+  "status": "offen"
+}
+```
+
+### Prompt
+
+```
+Feedback-Iteration per Webhook:
+
+App: {appName}
+Feedback: {feedback}
+
+1. Trage Feedback in FEEDBACK.md ein (Status: offen)
+2. SwiftUI-SubAgent implementiert Änderungen in apps/{AppName}/
+3. QA-SubAgent → CI grün
+4. FEEDBACK.md Status auf erledigt
+5. Kurze Zusammenfassung für den Nutzer
+
+Committe auf cursor/{appName}-a351.
+```
+
+---
+
+## Variante C: Scheduled (Nightly CI-Report)
+
+| Einstellung | Wert |
+|-------------|------|
+| Trigger | Scheduled — z. B. täglich 8:00 |
+| Repo | dieses Repo |
+
+### Prompt
+
+```
+Prüfe den CI-Status des letzten Runs auf main und cursor/* Branches.
+
+1. Lies GitHub Actions Status für macos-build.yml
+2. Prüfe offene Punkte in spec/ACCEPTANCE.md
+3. Prüfe FEEDBACK.md auf Status „offen“
+4. Kurzer Report: was grün, was offen, was als Nächstes
+
+Falls FEEDBACK offen und klar umsetzbar: starte Feedback-Loop (Variante B).
+Sonst: melde Status und beende.
+```
+
+---
+
+## Mac Shortcut als Input-UI (Phase 4)
+
+Kleiner Shortcut auf dem Mac:
+
+1. Fragt nach App-Idee (Text)
+2. Optional: Screenshot anhängen
+3. POST an Webhook-URL der Cursor Automation
+
+Beispiel mit `curl`:
+
+```bash
+curl -X POST "$CURSOR_WEBHOOK_URL" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "appName": "my-idea",
+    "idea": "Menu-Bar Clipboard History",
+    "designUrl": "",
+    "appType": "menu-bar"
+  }'
+```
+
+---
+
+## Memories vs. Git-Specs
 
 | Mechanismus | Vorteil |
 |-------------|---------|
-| **STYLE.md** (Git) | Versioniert, diffbar, teamweit, bleibt die Quelle der Wahrheit |
-| **Memories** (Automation) | Schnelle Präferenzen („User mag abgerundete Buttons“) |
+| **spec/ + prd/ + FEEDBACK.md** (Git) | Versioniert, diffbar, teamweit |
+| **Memories** (Automation) | Schnelle Präferenzen („User mag abgerundete UI“) |
 
-**Empfehlung:** Beides aktivieren — Memories für Nuancen, `STYLE.md` für harte Design-Regeln.
+Beides aktivieren — Git bleibt Quelle der Wahrheit.
 
 ---
 
-## Phase 5 (Ausblick): Frontend → App
+## Integration mit GitHub Issues
 
-Gleiches Muster, anderes Ziel:
+Alternative zum Webhook:
 
-- **Web:** HTML/CSS → React/Vite in `showcase/`
-- **App:** Ordner `mobile/` (React Native / Expo) — Environment braucht ggf. Expo CLI
-
-Stil bleibt in **STYLE.md + tokens/** — unabhängig vom Output-Format.
+1. Issue-Template `.github/ISSUE_TEMPLATE/app-idea.md`
+2. Label `app-idea` triggert Automation (GitHub Integration in Cursor)
+3. Agent liest Issue-Body als `{idea}`
