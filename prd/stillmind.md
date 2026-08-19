@@ -38,6 +38,18 @@ Viele Menschen möchten täglich meditieren, aber komplexe Apps mit Accounts, Ab
 - Speicherung: UserDefaults (Session-Zähler, letzte Dauer)
 - Privacy Manifest: UserDefaults / CA92.1
 
+## Security & Datenspeicherung
+
+| Eigenschaft | Wert |
+|-------------|------|
+| Local-first | ja |
+| Login | nein |
+| Netzwerk | nein |
+| Speicher | UserDefaults (unkritische Statistik) |
+| API Keys | keine |
+
+Security-Review: [`spec/security-reviews/stillmind.md`](../spec/security-reviews/stillmind.md)
+
 ## Out of Scope (v1)
 
 - Geführte Meditationen / Audio

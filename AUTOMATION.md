@@ -65,7 +65,7 @@ Committe auf cursor/{appName}-77af. Warte auf grünes ios-build.yml.
 Iteration-Bot: Lies FEEDBACK.md. Bearbeite alle Einträge mit Status „offen".
 
 Design-Updates aus Figma-Links in design/figma-links.md berücksichtigen.
-SwiftUI-Änderungen committen. QA: ios-build.yml grün.
+SwiftUI-Änderungen committen. QA: ios-build.yml grün. Security: Review aktualisieren wenn relevant.
 Erledigte Einträge in FEEDBACK.md auf „erledigt" setzen.
 
 Falls kein offenes Feedback: „Nichts zu tun" melden und beenden.

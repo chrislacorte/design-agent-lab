@@ -54,8 +54,9 @@ Ohne Berechtigung: keine Keys setzen.
 ## Release-Workflow
 
 1. QA: CI grün auf `ios-build.yml`
-2. Release-SubAgent: `metadata/<app>/` ausfüllen
-3. Local Agent / fastlane: Archive + Upload zu TestFlight
-4. **Menschlich:** App Store Connect Review einreichen
+2. **Security: Review bestanden** in `spec/security-reviews/{app}.md`
+3. Release-SubAgent: `metadata/<app>/` ausfüllen
+4. Local Agent / fastlane: Archive + Upload zu TestFlight
+5. **Menschlich:** App Store Connect Review einreichen
 
-Siehe auch: [`metadata/quicknote-ios/RELEASE-CHECKLIST.md`](../metadata/quicknote-ios/RELEASE-CHECKLIST.md)
+Siehe auch: [`spec/SECURITY.md`](./SECURITY.md) · [`metadata/quicknote-ios/RELEASE-CHECKLIST.md`](../metadata/quicknote-ios/RELEASE-CHECKLIST.md)

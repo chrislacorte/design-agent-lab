@@ -18,13 +18,14 @@ Details: [`spec/BUILD-SURFACE.md`](spec/BUILD-SURFACE.md)
 
 ## Orchestrator-Regeln
 
-1. Lies zu Beginn jedes Runs: `FEEDBACK.md`, `spec/APP.md`, `spec/ACCEPTANCE.md`, `spec/APP-STORE.md`, relevante `prd/*.md`, `design/figma-links.md`
+1. Lies zu Beginn jedes Runs: `FEEDBACK.md`, `spec/APP.md`, `spec/ACCEPTANCE.md`, `spec/APP-STORE.md`, **`spec/SECURITY.md`**, relevante `prd/*.md`, `design/figma-links.md`, `spec/security-reviews/`
 2. Halte Zustand in **Git-Dateien**, nicht nur im Chat
-3. Starte SubAgents in dieser Reihenfolge: **Product → Design → Architect → SwiftUI → QA** (Release optional)
+3. Starte SubAgents in dieser Reihenfolge: **Product → Design → Architect → SwiftUI → QA → Security** (Release optional)
 4. **Iteration-Bot** übernimmt Follow-ups aus `FEEDBACK.md` ohne vollen Orchestrator-Lauf
 5. Committe inkrementell auf `cursor/<app-name>-77af` Branches
-6. Warte auf grünes CI (`ios-build.yml`) bevor du den Nutzer zum Review einlädst
+6. Warte auf grünes CI (`ios-build.yml`) **und bestandenes Security-Review** bevor du den Nutzer zum Review einlädst
 7. Bei Build-Fehlern: QA-SubAgent liest Logs, SwiftUI-SubAgent fixt, erneut CI
+8. Bei Security-Findings: Security-SubAgent dokumentiert, SwiftUI/Architect fixen, erneut Security
 
 ## SubAgent-Rollen
 
@@ -36,6 +37,7 @@ Details: [`spec/BUILD-SURFACE.md`](spec/BUILD-SURFACE.md)
 | **SwiftUI Builder** | Views, ViewModels, Services | Swift-Code in `apps/<app>/` |
 | **Iteration** | Feinjustierung aus Feedback | Updates in Code + `FEEDBACK.md` Status |
 | **QA** | CI triggern, Logs lesen | Fixes oder grünes CI |
+| **Security** | Secrets, Datenschutz, Local-first | `spec/security-reviews/{app}.md` |
 | **Release** | App Store Vorbereitung | `metadata/`, `fastlane/` |
 
 Copy-Paste-Prompts: [`AGENT-PROMPTS.md`](AGENT-PROMPTS.md)
@@ -50,6 +52,20 @@ Copy-Paste-Prompts: [`AGENT-PROMPTS.md`](AGENT-PROMPTS.md)
 | iOS 18+ App | Nutzt neue APIs (z. B. `Tab`/`TabView`-Erweiterungen) — nur wenn `IPHONEOS_DEPLOYMENT_TARGET = 18.0` |
 
 Architect wählt Typ und dokumentiert in `spec/APP.md`.
+
+## Security-first (Default)
+
+**Bevorzugt:** Local-first Apps **ohne Login**, ohne Backend, ohne Netzwerk.
+
+| Thema | Regel |
+|-------|-------|
+| API Keys | Niemals im Git oder Hardcoded — nur Keychain / Build Secrets |
+| Nutzerdaten | Keine Leaks; keine PII in Logs; UserDefaults nur für Unkritisches |
+| Persistenz | Keychain für Secrets; SwiftData + File Protection für sensible Inhalte |
+| Login | Nur wenn Nutzer es verlangt — dann Sign in with Apple |
+| Review | Jede App durchläuft **Security-SubAgent** vor Release |
+
+Details: [`spec/SECURITY.md`](spec/SECURITY.md)
 
 ## Design-Input (Figma & Screenshots)
 
@@ -78,6 +94,8 @@ Vor jedem PR prüfen (Details: [`spec/APP-STORE.md`](spec/APP-STORE.md)):
 spec/APP.md              — App-Typ, Architektur, Deployment Target
 spec/ACCEPTANCE.md       — Definition of Done
 spec/APP-STORE.md        — App-Store-Checkliste
+spec/SECURITY.md         — Security-Richtlinien & Review-Checkliste
+spec/security-reviews/   — Security-Review-Bericht pro App
 spec/BUILD-SURFACE.md    — Hybrid Build-Strategie
 prd/<name>.md            — Produktanforderungen
 design/figma-links.md    — Figma-Referenzen
@@ -99,6 +117,7 @@ metadata/<app>/          — App Store Metadaten
 - **figma-design-to-code** — vor `get_design_context`
 - **implement-from-prd** — PRD-basierte Planung
 - **check-prd-alignment** — Abgleich Code vs. PRD vor PR
+- **Snyk MCP** (optional) — Dependency-/Secret-Scan bei neuen Packages
 
 ## Was Agents NICHT tun
 

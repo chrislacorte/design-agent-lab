@@ -23,6 +23,7 @@ Details: [`spec/BUILD-SURFACE.md`](spec/BUILD-SURFACE.md)
 | **SwiftUI Builder** | Views, ViewModels, Services |
 | **Iteration-Bot** | Feinjustierung aus `FEEDBACK.md` |
 | **QA** | CI grün halten |
+| **Security** | Secrets, Datenschutz, Local-first Review |
 | **Release** | App Store Metadaten |
 
 Anleitung: [`AGENTS.md`](AGENTS.md) · Prompts: [`AGENT-PROMPTS.md`](AGENT-PROMPTS.md)
@@ -37,6 +38,7 @@ Anleitung: [`AGENTS.md`](AGENTS.md) · Prompts: [`AGENT-PROMPTS.md`](AGENT-PROMP
 | Feinjustierung | [FEEDBACK.md](./FEEDBACK.md) |
 | Webhook-Automation | [AUTOMATION.md](./AUTOMATION.md) |
 | App Store Checkliste | [spec/APP-STORE.md](./spec/APP-STORE.md) |
+| Security-Richtlinien | [spec/SECURITY.md](./spec/SECURITY.md) |
 
 ## Projektstruktur
 

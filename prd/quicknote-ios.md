@@ -36,6 +36,18 @@ Minimalistische iOS-App mit einem Textfeld. Text wird lokal gespeichert und beim
 - Speicherung: UserDefaults (lokal auf Gerät)
 - Privacy Manifest: `NSPrivacyAccessedAPICategoryUserDefaults` / `CA92.1`
 
+## Security & Datenspeicherung
+
+| Eigenschaft | Wert |
+|-------------|------|
+| Local-first | ja |
+| Login | nein |
+| Netzwerk | nein |
+| Speicher | UserDefaults (Notiz-Text lokal) |
+| API Keys | keine |
+
+Security-Review: [`spec/security-reviews/quicknote-ios.md`](../spec/security-reviews/quicknote-ios.md)
+
 ## Out of Scope (v1)
 
 - Mehrere Notizen / Ordner

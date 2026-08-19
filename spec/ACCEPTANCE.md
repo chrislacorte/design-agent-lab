@@ -26,6 +26,14 @@ Definition of Done für die Beispiel-Meditations-App.
 - [x] `PrivacyInfo.xcprivacy` für UserDefaults
 - [x] Deployment Target iOS 16.0
 
+## Security
+
+- [x] Security-Review in `spec/security-reviews/stillmind.md` — **bestanden**
+- [x] Local-first, kein Login, kein Netzwerk
+- [x] Keine Hardcoded Secrets
+- [x] UserDefaults nur für unkritische Statistik
+- [x] Keine PII in Logs
+
 ## Agent-Loop (Beispiel)
 
 - [x] PRD in `prd/stillmind.md`

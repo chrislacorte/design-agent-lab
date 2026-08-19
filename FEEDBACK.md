@@ -29,21 +29,6 @@ Trage hier deine Änderungswünsche ein. Der **Iteration-Bot** (und der Orchestr
 - Timer 3/5/10/15 Min., Fortschrittsring, Session-Zähler
 - PRD: `prd/stillmind.md`
 
-**Nächste Idee:** Trage hier deine nächste App-Idee oder Feinjustierung ein.
+**Nächste Idee:** Trage hier deine nächste App-Idee oder Feinjustierung ein (Beispiel-Format siehe oben).
 
-```markdown
-## 2026-08-19 — Meine Focus-App
-
-**Status:** offen
-
-**Priorität:** hoch
-
-**Änderungen:**
-- Neue App „FocusFlow" statt QuickNote erweitern
-- Pomodoro-Timer mit Garten-Metapher
-- Tab-Navigation: Timer, Statistik, Einstellungen
-
-**Design-Referenz:** https://figma.com/design/... (Frame: Home)
-```
-
-Der Orchestrator startet dann: Product → Design → Architect → SwiftUI → QA.
+Der Orchestrator startet dann: Product → Design → Architect → SwiftUI → QA → Security.
