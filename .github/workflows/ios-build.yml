@@ -1,0 +1,71 @@
+name: iOS Build
+
+on:
+  push:
+    branches:
+      - main
+      - 'cursor/**'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: apps/QuickNoteIOS
+
+jobs:
+  build-and-test:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: List available simulators
+        run: xcrun simctl list devices available
+
+      - name: Build and test QuickNoteIOS
+        run: |
+          xcodebuild \
+            -project QuickNoteIOS.xcodeproj \
+            -scheme QuickNoteIOS \
+            -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
+            -configuration Debug \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_ALLOWED=NO \
+            test
+
+      - name: Build Release for artifact
+        run: |
+          xcodebuild \
+            -project QuickNoteIOS.xcodeproj \
+            -scheme QuickNoteIOS \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Upload app bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuickNoteIOS-app
+          path: apps/QuickNoteIOS/build/DerivedData/Build/Products/Release-iphoneos/QuickNoteIOS.app
+          if-no-files-found: error
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-test-results
+          path: apps/QuickNoteIOS/build/DerivedData/Logs/Test/
+          if-no-files-found: ignore

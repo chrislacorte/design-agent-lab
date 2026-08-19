@@ -5,3 +5,21 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Xcode
+apps/**/build/
+apps/**/DerivedData/
+*.xcuserstate
+*.xcuserdata/
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
