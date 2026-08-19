@@ -1,49 +1,94 @@
-# Design Agent Lab
+# iOS App Agent Lab
 
-Ein Test-Setup für **Cursor Cloud Agents**: Du gibst Design-Vorgaben (Bild oder Text), der Agent hält deinen Stil in `STYLE.md` fest und setzt wiederholt Frontend-Komponenten im Showcase um — nachvollziehbar in Git, nicht als Black Box.
+Ein **iOS App Superagent**-Setup für Cursor Cloud Agents: Du gibst eine App-Idee (+ Figma, Screenshots, Kontext), spezialisierte SubAgents verfeinern, designen und bauen im Hintergrund — du feinjustierst nur über `FEEDBACK.md` und den **Iteration-Bot**.
 
-## Was der Agent macht
+## Hybrid-Architektur
 
-1. Liest `STYLE.md` und `tokens/design-tokens.css`
-2. Implementiert dein neues Design in `showcase/components/`
-3. Ergänzt `STYLE.md` nur mit **neuen, wiedererkennbaren Mustern**
-4. Verlinkt die Komponente in `showcase/index.html`
-5. Startet den Dev-Server, macht Screenshots und liefert einen Branch oder PR
+| Schicht | Plattform | Aufgabe |
+|---------|-----------|---------|
+| Cloud Agent | Linux (Cursor VM) | PRD, Figma→SwiftUI, Design-Tokens, Code |
+| GitHub Actions | `macos-latest` | iOS Build, Simulator-Tests, Artefakte |
+| Local Agent | Dein Mac | Simulator, Signing, TestFlight, App Store |
+
+Details: [`spec/BUILD-SURFACE.md`](spec/BUILD-SURFACE.md)
+
+## SubAgents
+
+| Agent | Aufgabe |
+|-------|---------|
+| **Orchestrator** | Koordiniert den gesamten Flow |
+| **Product** | Idee → PRD + Akzeptanzkriterien |
+| **Design** | Figma/Screenshots → Design-Tokens |
+| **Architect** | Xcode-Scaffold, App-Store-Basis |
+| **SwiftUI Builder** | Views, ViewModels, Services |
+| **Iteration-Bot** | Feinjustierung aus `FEEDBACK.md` |
+| **QA** | CI grün halten |
+| **Release** | App Store Metadaten |
+
+Anleitung: [`AGENTS.md`](AGENTS.md) · Prompts: [`AGENT-PROMPTS.md`](AGENT-PROMPTS.md)
 
 ## Schnellstart
 
 | Schritt | Dokument |
 |---------|----------|
-| **Ohne GitHub — Local Agent testen** | [LOCAL-TEST.md](./LOCAL-TEST.md) |
-| GitHub, Cloud Environment, Cloud Runs | [SETUP.md](./SETUP.md) |
-| Copy-Paste-Prompts für Run 1–3 | [AGENT-PROMPTS.md](./AGENT-PROMPTS.md) |
-| Optional: tägliche Automation | [AUTOMATION.md](./AUTOMATION.md) |
+| Agent-Anweisungen | [AGENTS.md](./AGENTS.md) |
+| Copy-Paste-Prompts | [AGENT-PROMPTS.md](./AGENT-PROMPTS.md) |
+| Cloud Environment Setup | [SETUP.md](./SETUP.md) |
+| Feinjustierung | [FEEDBACK.md](./FEEDBACK.md) |
+| Webhook-Automation | [AUTOMATION.md](./AUTOMATION.md) |
+| App Store Checkliste | [spec/APP-STORE.md](./spec/APP-STORE.md) |
 
 ## Projektstruktur
 
 ```
-design-agent-lab/
-├── STYLE.md              # Wachsendes Stil-Profil (vom Agent gepflegt)
-├── showcase/
-│   ├── index.html        # Galerie aller Umsetzungen
-│   └── components/       # Jede Aufgabe = neuer Ordner (YYYY-MM-DD-name/)
+ios-app-agent-lab/
+├── AGENTS.md                 # Orchestrator + SubAgent-Regeln
+├── AGENT-PROMPTS.md          # Copy-Paste für Runs
+├── FEEDBACK.md               # Deine Feinjustierung (Iteration-Bot)
+├── design/
+│   └── figma-links.md        # Figma-Referenzen
+├── spec/
+│   ├── APP.md                # App-Typ, Architektur
+│   ├── ACCEPTANCE.md         # Definition of Done
+│   ├── APP-STORE.md          # App-Store-Konformität
+│   └── BUILD-SURFACE.md      # Hybrid Build-Strategie
+├── prd/
+│   └── quicknote-ios.md      # Pilot-PRD
 ├── tokens/
-│   └── design-tokens.css # CSS-Variablen aus deinem Stil
-└── .cursor/
-    └── environment.json  # Cloud-VM: npm install beim Start
+│   ├── Colors.swift
+│   └── Typography.swift
+├── apps/
+│   └── QuickNoteIOS/         # Pilot iOS-App
+├── metadata/                 # App Store Metadaten
+├── fastlane/                 # Signierung + Upload
+└── .github/workflows/
+    └── ios-build.yml
 ```
 
-## Lokal starten
+## Pilot-App: QuickNoteIOS
+
+Minimalistische Notiz-App für iOS 16+. Öffne `apps/QuickNoteIOS/QuickNoteIOS.xcodeproj` in Xcode auf deinem Mac.
 
 ```bash
-npm install
-npm run dev
+# Lokal bauen (auf Mac)
+cd apps/QuickNoteIOS
+xcodebuild -scheme QuickNoteIOS \
+  -destination 'platform=iOS Simulator,name=iPhone 16' \
+  build test
 ```
 
-Öffne [http://localhost:5173/showcase/](http://localhost:5173/showcase/) — zunächst mit leerem Zustand „Noch keine Komponenten“.
+## Ersten Cloud-Agent-Run starten
 
-## Nächste Schritte
+1. Repo ist mit GitHub verbunden → [SETUP.md](./SETUP.md)
+2. Cloud Environment anlegen (Agent-led setup)
+3. Prompt aus [AGENT-PROMPTS.md](./AGENT-PROMPTS.md) kopieren — z. B. **Orchestrator — Neue App-Idee**
+4. Figma-Link und/oder Screenshots anhängen
+5. Agent baut im Hintergrund; du reviewst PR + CI
 
-1. GitHub mit Cursor verbinden und dieses Repo pushen → siehe [SETUP.md](./SETUP.md) Phase 0
-2. Cloud Environment anlegen → [SETUP.md](./SETUP.md) Phase 1
-3. Ersten Cloud-Agent-Run starten → [AGENT-PROMPTS.md](./AGENT-PROMPTS.md) Run 1
+## Design Agent Lab (Web-Showcase)
+
+Das ursprüngliche Web-Showcase-Setup für HTML/CSS-Komponenten bleibt unter `showcase/` und `STYLE.md` verfügbar — unabhängig vom iOS-Workflow.
+
+## CI
+
+Jeder Push auf `main` oder `cursor/**` triggert den iOS-Build auf GitHub Actions (`macos-latest` + iOS Simulator).
