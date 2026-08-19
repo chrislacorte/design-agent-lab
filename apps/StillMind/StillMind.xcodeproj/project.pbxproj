@@ -1,0 +1,445 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C20000000000000000000011 /* StillMindApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000001 /* StillMindApp.swift */; };
+		C20000000000000000000012 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000002 /* ContentView.swift */; };
+		C20000000000000000000013 /* MeditationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000003 /* MeditationViewModel.swift */; };
+		C20000000000000000000014 /* MeditationSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000004 /* MeditationSession.swift */; };
+		C20000000000000000000015 /* MeditationTimerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000005 /* MeditationTimerEngine.swift */; };
+		C20000000000000000000016 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000006 /* SessionStore.swift */; };
+		C20000000000000000000017 /* CircularTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000007 /* CircularTimerView.swift */; };
+		C20000000000000000000018 /* DurationPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000008 /* DurationPickerView.swift */; };
+		C20000000000000000000019 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000009 /* Colors.swift */; };
+		C2000000000000000000001A /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000A /* Typography.swift */; };
+		C2000000000000000000001B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000B /* Assets.xcassets */; };
+		C2000000000000000000001C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000C /* PrivacyInfo.xcprivacy */; };
+		C2000000000000000000001D /* MeditationTimerEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000D /* MeditationTimerEngineTests.swift */; };
+		C2000000000000000000001E /* SessionStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000E /* SessionStoreTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C20000000000000000000021 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C200000000000000000000F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C200000000000000000000E2;
+			remoteInfo = StillMind;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		C20000000000000000000001 /* StillMindApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StillMindApp.swift; sourceTree = "<group>"; };
+		C20000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		C20000000000000000000003 /* MeditationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationViewModel.swift; sourceTree = "<group>"; };
+		C20000000000000000000004 /* MeditationSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSession.swift; sourceTree = "<group>"; };
+		C20000000000000000000005 /* MeditationTimerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTimerEngine.swift; sourceTree = "<group>"; };
+		C20000000000000000000006 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		C20000000000000000000007 /* CircularTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularTimerView.swift; sourceTree = "<group>"; };
+		C20000000000000000000008 /* DurationPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DurationPickerView.swift; sourceTree = "<group>"; };
+		C20000000000000000000009 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		C2000000000000000000000A /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		C2000000000000000000000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C2000000000000000000000C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C2000000000000000000000D /* MeditationTimerEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTimerEngineTests.swift; sourceTree = "<group>"; };
+		C2000000000000000000000E /* SessionStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStoreTests.swift; sourceTree = "<group>"; };
+		C2000000000000000000000F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C20000000000000000000010 /* StillMind.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StillMind.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C20000000000000000000011 /* StillMindTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StillMindTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C20000000000000000000031 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C20000000000000000000032 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C20000000000000000000040 = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000041 /* StillMind */,
+				C20000000000000000000042 /* StillMindTests */,
+				C20000000000000000000043 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C20000000000000000000041 /* StillMind */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000001 /* StillMindApp.swift */,
+				C20000000000000000000002 /* ContentView.swift */,
+				C20000000000000000000044 /* ViewModels */,
+				C20000000000000000000045 /* Views */,
+				C20000000000000000000046 /* Models */,
+				C20000000000000000000047 /* Services */,
+				C20000000000000000000048 /* DesignTokens */,
+				C2000000000000000000000B /* Assets.xcassets */,
+				C2000000000000000000000C /* PrivacyInfo.xcprivacy */,
+				C2000000000000000000000F /* Info.plist */,
+			);
+			path = StillMind;
+			sourceTree = "<group>";
+		};
+		C20000000000000000000042 /* StillMindTests */ = {
+			isa = PBXGroup;
+			children = (
+				C2000000000000000000000D /* MeditationTimerEngineTests.swift */,
+				C2000000000000000000000E /* SessionStoreTests.swift */,
+			);
+			path = StillMindTests;
+			sourceTree = "<group>";
+		};
+		C20000000000000000000043 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000010 /* StillMind.app */,
+				C20000000000000000000011 /* StillMindTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C20000000000000000000044 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000003 /* MeditationViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		C20000000000000000000045 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000007 /* CircularTimerView.swift */,
+				C20000000000000000000008 /* DurationPickerView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C20000000000000000000046 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000004 /* MeditationSession.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C20000000000000000000047 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000005 /* MeditationTimerEngine.swift */,
+				C20000000000000000000006 /* SessionStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		C20000000000000000000048 /* DesignTokens */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000009 /* Colors.swift */,
+				C2000000000000000000000A /* Typography.swift */,
+			);
+			path = DesignTokens;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C200000000000000000000E2 /* StillMind */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C200000000000000000000C2 /* Build configuration list for PBXNativeTarget "StillMind" */;
+			buildPhases = (
+				C20000000000000000000051 /* Sources */,
+				C20000000000000000000031 /* Frameworks */,
+				C20000000000000000000052 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StillMind;
+			productName = StillMind;
+			productReference = C20000000000000000000010 /* StillMind.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C200000000000000000000E3 /* StillMindTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C200000000000000000000C3 /* Build configuration list for PBXNativeTarget "StillMindTests" */;
+			buildPhases = (
+				C20000000000000000000053 /* Sources */,
+				C20000000000000000000032 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C20000000000000000000061 /* PBXTargetDependency */,
+			);
+			name = StillMindTests;
+			productName = StillMindTests;
+			productReference = C20000000000000000000011 /* StillMindTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C200000000000000000000F0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					C200000000000000000000E2 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					C200000000000000000000E3 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = C200000000000000000000E2;
+					};
+				};
+			};
+			buildConfigurationList = C200000000000000000000C1 /* Build configuration list for PBXProject "StillMind" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				Base,
+			);
+			mainGroup = C20000000000000000000040;
+			productRefGroup = C20000000000000000000043 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C200000000000000000000E2 /* StillMind */,
+				C200000000000000000000E3 /* StillMindTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C20000000000000000000052 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C2000000000000000000001B /* Assets.xcassets in Resources */,
+				C2000000000000000000001C /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C20000000000000000000051 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C20000000000000000000011 /* StillMindApp.swift in Sources */,
+				C20000000000000000000012 /* ContentView.swift in Sources */,
+				C20000000000000000000013 /* MeditationViewModel.swift in Sources */,
+				C20000000000000000000014 /* MeditationSession.swift in Sources */,
+				C20000000000000000000015 /* MeditationTimerEngine.swift in Sources */,
+				C20000000000000000000016 /* SessionStore.swift in Sources */,
+				C20000000000000000000017 /* CircularTimerView.swift in Sources */,
+				C20000000000000000000018 /* DurationPickerView.swift in Sources */,
+				C20000000000000000000019 /* Colors.swift in Sources */,
+				C2000000000000000000001A /* Typography.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C20000000000000000000053 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C2000000000000000000001D /* MeditationTimerEngineTests.swift in Sources */,
+				C2000000000000000000001E /* SessionStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C20000000000000000000061 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C200000000000000000000E2 /* StillMind */;
+			targetProxy = C20000000000000000000021 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C200000000000000000000B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C200000000000000000000B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C200000000000000000000B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StillMind/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iosappagentlab.StillMind;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C200000000000000000000B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StillMind/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iosappagentlab.StillMind;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C200000000000000000000B5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iosappagentlab.StillMindTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StillMind.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/StillMind";
+			};
+			name = Debug;
+		};
+		C200000000000000000000B6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iosappagentlab.StillMindTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StillMind.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/StillMind";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C200000000000000000000C1 /* Build configuration list for PBXProject "StillMind" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C200000000000000000000B1 /* Debug */,
+				C200000000000000000000B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C200000000000000000000C2 /* Build configuration list for PBXNativeTarget "StillMind" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C200000000000000000000B3 /* Debug */,
+				C200000000000000000000B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C200000000000000000000C3 /* Build configuration list for PBXNativeTarget "StillMindTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C200000000000000000000B5 /* Debug */,
+				C200000000000000000000B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C200000000000000000000F0 /* Project object */;
+}

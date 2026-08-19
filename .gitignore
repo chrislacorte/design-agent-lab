@@ -5,3 +5,34 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Xcode
+apps/**/build/
+apps/**/DerivedData/
+*.xcuserstate
+*.xcuserdata/
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Secrets — niemals committen (Security-SubAgent prüft)
+*.xcconfig
+!*.xcconfig.example
+.env
+.env.*
+!.env.example
+Secrets/
+GoogleService-Info.plist
+**/Secrets.plist
+*.pem
+*.p12
+*.mobileprovision
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/

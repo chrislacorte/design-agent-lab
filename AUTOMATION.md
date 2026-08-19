@@ -1,6 +1,6 @@
-# Optional: Phase 4 — Tägliche Automation
+# Automation — iOS App Agent Lab
 
-Erst wenn Phase 2–3 (manuelle Runs) sitzen, lohnt sich Automation. Sonst laufen leere Cron-Jobs ohne Design-Input.
+Cursor Automations für wiederkehrende App-Ideen und Iterationen.
 
 Dashboard: [cursor.com/automations](https://cursor.com/automations)
 
@@ -8,94 +8,116 @@ Dashboard: [cursor.com/automations](https://cursor.com/automations)
 
 ## Wann Automation sinnvoll ist
 
-- Du lieferst **regelmäßig** neues Design-Material (Bild-URL, Issue, Slack-Nachricht)
-- `STYLE.md` wächst stabil und du willst wiederkehrende Umsetzungen automatisieren
-- Du hast Run 1–2 manuell erfolgreich abgeschlossen
+- Du lieferst **regelmäßig** neue App-Ideen oder Design-Updates
+- `FEEDBACK.md` und `prd/` wachsen stabil
+- Du hast mindestens einen manuellen Orchestrator-Run erfolgreich abgeschlossen
 
 ---
 
-## Variante A: Scheduled (Cron)
-
-| Einstellung | Wert |
-|-------------|------|
-| Trigger | Scheduled — z. B. täglich 9:00 |
-| Repo | `design-agent-lab` |
-| Environment | dein `design-agent-lab` Cloud Environment |
-| Tool **Memories** | An (zusätzlich zu `STYLE.md`) |
-
-**Prompt-Beispiel:**
-
-```
-Prüfe, ob ein neues Design-Input vorliegt (Issue, kommentierter Link oder angehängtes Bild in diesem Thread).
-
-Falls ja:
-1. Lies STYLE.md und tokens/design-tokens.css
-2. Implementiere das Design in showcase/components/YYYY-MM-DD-{name}/
-3. Ergänze STYLE.md nur mit neuen Mustern
-4. Verlinke in showcase/index.html
-5. npm run dev, Screenshot, Commit
-
-Falls kein Input: kurz melden „Kein neues Design — nichts zu tun“ und beenden.
-```
-
-> **Empfehlung:** Scheduled Jobs nur mit klarem Input-Kanal (z. B. GitHub Issue mit Label `design-input`). Ohne Input täglich abbrechen lassen.
-
----
-
-## Variante B: Webhook
+## Variante A: Neue App-Idee (Webhook)
 
 | Einstellung | Wert |
 |-------------|------|
 | Trigger | Webhook |
 | Repo | `design-agent-lab` |
-| Memories | An |
+| Environment | dein iOS Cloud Environment |
+| Tool **Memories** | An |
 
-**Ablauf:**
-
-1. Automation in Cursor anlegen → Webhook-URL kopieren
-2. Kleine Web-App, Formular oder Shortcut sendet POST an die Webhook-URL
-3. Body enthält z. B. Design-URL und Kurzbriefing
-
-**Beispiel-Payload (Konzept):**
+**Beispiel-Payload:**
 
 ```json
 {
-  "designUrl": "https://example.com/screens/login-v2.png",
-  "name": "login-v2",
-  "brief": "Login-Screen, dunkler Modus, gleiche Marke wie bisher"
+  "appName": "focus-flow",
+  "idea": "Pomodoro-Timer mit Garten-Metapher, 3 Tabs",
+  "figmaUrl": "https://figma.com/design/abc123/FocusFlow",
+  "deploymentTarget": "iOS 16"
 }
 ```
 
-**Prompt-Beispiel für Webhook-Run:**
+**Prompt:**
 
 ```
-Ein neues Design wurde per Webhook übermittelt.
+Neue iOS-App-Idee per Webhook.
 
-Design-URL: {designUrl}
-Komponenten-Name: {name}
-Brief: {brief}
+App-Name: {appName}
+Idee: {idea}
+Figma: {figmaUrl}
+Deployment: {deploymentTarget}
 
-Lies STYLE.md und tokens/design-tokens.css. Implementiere unter showcase/components/{heutiges-datum}-{name}/. Ergänze STYLE.md bei Bedarf. Verlinke in showcase/index.html. Dev-Server, Screenshot, Commit.
+Führe den Orchestrator-Ablauf aus (AGENT-PROMPTS.md):
+Product → Design → Architect → SwiftUI → QA.
+
+Committe auf cursor/{appName}-77af. Warte auf grünes ios-build.yml.
 ```
 
 ---
 
-## Memories vs. STYLE.md
+## Variante B: Iteration-Bot (Scheduled oder Webhook)
+
+| Einstellung | Wert |
+|-------------|------|
+| Trigger | Webhook (bei Feedback) oder Scheduled täglich |
+| Memories | An |
+
+**Prompt:**
+
+```
+Iteration-Bot: Lies FEEDBACK.md. Bearbeite alle Einträge mit Status „offen".
+
+Design-Updates aus Figma-Links in design/figma-links.md berücksichtigen.
+SwiftUI-Änderungen committen. QA: ios-build.yml grün. Security: Review aktualisieren wenn relevant.
+Erledigte Einträge in FEEDBACK.md auf „erledigt" setzen.
+
+Falls kein offenes Feedback: „Nichts zu tun" melden und beenden.
+```
+
+> **Empfehlung:** Webhook von Shortcut/Formular triggern, wenn du Feedback in `FEEDBACK.md` committed hast.
+
+---
+
+## Variante C: GitHub Issue → Agent
+
+1. Issue mit Label `app-idea` anlegen (Template: `.github/ISSUE_TEMPLATE/app-idea.md`)
+2. Automation auf Issue-Event (wenn verfügbar) oder manuell starten
+
+**Prompt:**
+
+```
+Neues GitHub Issue mit Label app-idea.
+
+Lies Issue-Body. Extrahiere App-Name, Idee, App-Typ, Figma-Link.
+Führe Orchestrator-Ablauf aus. Referenziere Issue-Nummer in PR-Beschreibung.
+```
+
+---
+
+## Memories vs. Git-Dateien
 
 | Mechanismus | Vorteil |
 |-------------|---------|
-| **STYLE.md** (Git) | Versioniert, diffbar, teamweit, bleibt die Quelle der Wahrheit |
-| **Memories** (Automation) | Schnelle Präferenzen („User mag abgerundete Buttons“) |
+| **prd/, spec/, FEEDBACK.md** (Git) | Versioniert, diffbar, Quelle der Wahrheit |
+| **design/figma-links.md** (Git) | Figma-Referenzen nachvollziehbar |
+| **Memories** (Automation) | Schnelle Präferenzen („Nutzer bevorzugt iOS 18", „Deutsch UI") |
 
-**Empfehlung:** Beides aktivieren — Memories für Nuancen, `STYLE.md` für harte Design-Regeln.
+**Empfehlung:** Git-Dateien für harte Regeln, Memories für Nuancen.
 
 ---
 
-## Phase 5 (Ausblick): Frontend → App
+## Figma-Workflow in Automation
 
-Gleiches Muster, anderes Ziel:
+Wenn Automation Figma-URLs erhält:
 
-- **Web:** HTML/CSS → React/Vite in `showcase/`
-- **App:** Ordner `mobile/` (React Native / Expo) — Environment braucht ggf. Expo CLI
+1. Agent lädt **figma-design-to-code** + **figma-swiftui** Skills
+2. `get_design_context` mit `swift` / `swiftui`
+3. Tokens in `tokens/` + DesignTokens in App
+4. `design/figma-links.md` aktualisieren
 
-Stil bleibt in **STYLE.md + tokens/** — unabhängig vom Output-Format.
+Figma MCP muss in Cursor authentifiziert sein.
+
+---
+
+## Phase 5 (Ausblick)
+
+- **Widgets / Live Activities** — eigener SubAgent + iOS 16.1+/18+
+- **StoreKit Abo** — Product-SubAgent + Release-SubAgent
+- **Mehrere Apps parallel** — je App ein `cursor/{app}-77af` Branch
