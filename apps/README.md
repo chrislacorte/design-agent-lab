@@ -4,7 +4,8 @@ Jede App lebt in einem eigenen Ordner mit Xcode-Projekt.
 
 | App | Pfad | Deployment | Status |
 |-----|------|------------|--------|
-| QuickNoteIOS | `apps/QuickNoteIOS/` | iOS 16.0 | Pilot |
+| QuickNoteIOS | `apps/QuickNoteIOS/` | iOS 16.0 | Pilot (Notizen) |
+| **StillMind** | `apps/StillMind/` | iOS 16.0 | **Beispiel (Meditation)** |
 
 ## Neues App-Scaffold (Architect-SubAgent)
 

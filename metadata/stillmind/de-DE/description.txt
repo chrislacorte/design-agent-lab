@@ -1,0 +1,13 @@
+StillMind ist deine einfache Meditations-App — ohne Ablenkung, ohne Account.
+
+Wähle eine Dauer (3, 5, 10 oder 15 Minuten), starte den Timer und meditiere in Ruhe. Der Fortschrittsring zeigt dir, wie viel Zeit noch bleibt. Pausiere jederzeit oder setze neu an.
+
+Funktionen:
+• Meditations-Timer mit visuellem Fortschrittsring
+• Flexible Dauer: 3, 5, 10 oder 15 Minuten
+• Start, Pause und Zurücksetzen
+• Session-Zähler motiviert dich zum Dranbleiben
+• Ruhiges Design mit Dark Mode
+• Komplett offline — keine Daten verlassen dein Gerät
+
+Perfekt für Einsteiger und alle, die Achtsamkeit einfach halten wollen.

@@ -15,8 +15,10 @@ Der Design-SubAgent pflegt diese Datei. Jeder Eintrag = eine Design-Quelle für 
 
 ---
 
-## QuickNoteIOS (Pilot)
+## StillMind (Beispiel — Meditation)
 
-Kein Figma-Design — nutzt Apple HIG Defaults und `tokens/*.swift`.
+Kein Figma-Design — ruhige Indigo/Violett-Palette, Apple HIG + app-spezifische DesignTokens.
+
+**Status:** implementiert (2026-08-19)
 
 Bei neuen Apps: Figma-Link hier eintragen bevor der Design-SubAgent startet.

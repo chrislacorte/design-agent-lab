@@ -1,40 +1,38 @@
-# Akzeptanzkriterien — QuickNoteIOS (Pilot)
+# Akzeptanzkriterien — StillMind (Meditations-App)
 
-Definition of Done für den ersten End-to-End-Agent-Loop.
+Definition of Done für die Beispiel-Meditations-App.
 
 ## Funktional
 
-- [x] App startet mit leerem oder gespeichertem Textfeld
-- [x] Eingegebener Text wird in UserDefaults persistiert
-- [x] Nach App-Neustart ist der letzte Text wieder vorhanden
-- [x] „Löschen"-Button leert Text und Speicher
-- [x] Zeichenzähler zeigt aktuelle Länge
+- [x] Nutzer kann Dauer wählen: 3, 5, 10 oder 15 Minuten
+- [x] Start startet Countdown; verbleibende Zeit wird als MM:SS angezeigt
+- [x] Pause stoppt den Timer; Fortsetzen läuft weiter
+- [x] Zurücksetzen setzt Timer auf gewählte Dauer zurück
+- [x] Bei 0:00 erscheint Abschluss-Hinweis; Session-Zähler +1
+- [x] Abgeschlossene Sessions werden lokal persistiert
 
 ## UI / Design
 
-- [x] Nutzt Design-Tokens aus `tokens/` (Farben, Typografie)
-- [x] Dark Mode unterstützt (system adaptive)
+- [x] Kreisförmiger Fortschrittsring zeigt verbleibende Zeit
+- [x] Ruhige Meditations-Farbpalette (Indigo/Violett)
+- [x] Dark Mode unterstützt
 - [x] Safe Area respektiert
-- [x] Navigation Bar mit Titel „QuickNote"
+- [x] Accessibility-Labels auf Steuerungs-Buttons
 
 ## Technisch
 
 - [ ] Kompiliert auf `macos-latest` via GitHub Actions (iOS Simulator)
-- [x] Unit-Tests für `NoteStore` vorhanden
+- [x] Unit-Tests für Timer-Engine und SessionStore
 - [x] `PrivacyInfo.xcprivacy` für UserDefaults
 - [x] Deployment Target iOS 16.0
 
-## Agent-Loop
+## Agent-Loop (Beispiel)
 
-- [x] `spec/APP.md` beschreibt App-Typ und Architektur
-- [x] `prd/quicknote-ios.md` enthält Produktanforderungen
-- [x] `FEEDBACK.md` als Kanal für Feinjustierung
-- [x] `AGENT-PROMPTS.md` mit Orchestrator + SubAgent-Rollen
-- [x] `AGENTS.md` mit Iteration-Bot-Regeln
+- [x] PRD in `prd/stillmind.md`
+- [x] `spec/APP.md` aktualisiert
+- [x] App unter `apps/StillMind/`
 
-## Release (Phase 3 — optional)
+## Release (optional)
 
-- [ ] Code Signing in CI (Secrets konfiguriert)
-- [ ] App Store Metadata ausgefüllt
-- [ ] Screenshots für App Store Connect (6.7", 6.5", iPad)
-- [ ] TestFlight-Build hochgeladen
+- [ ] App Store Metadata in `metadata/stillmind/`
+- [ ] Screenshots 6.7" iPhone

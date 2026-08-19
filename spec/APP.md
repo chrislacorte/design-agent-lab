@@ -1,11 +1,11 @@
-# App-Spezifikation — QuickNoteIOS (Pilot)
+# App-Spezifikation — StillMind (Meditations-App)
 
 ## App-Typ
 
 **Single-Screen App** (`NavigationStack`)
 
-- Eine Hauptansicht mit Texteditor
-- Navigation Bar mit Titel und Zeichenzähler
+- Eine Hauptansicht mit Timer, Dauer-Auswahl und Steuerung
+- Kein Tab-Bar nötig für MVP
 
 ## Zielplattform
 
@@ -15,36 +15,39 @@
 | Mindestversion | iOS 16.0 |
 | Sprache UI | Deutsch (primär) |
 | Distribution | App Store (Ziel) |
-| Orientierung | Portrait (primär), iPad auch Landscape |
+| Orientierung | Portrait (primär) |
 
 ## Architektur
 
 ```
-QuickNoteIOS/
-├── QuickNoteIOSApp.swift    # @main, WindowGroup
-├── ContentView.swift        # Haupt-UI
-├── QuickNoteViewModel.swift
-├── Models/Note.swift
-├── Services/NoteStore.swift # UserDefaults-Persistenz
-└── DesignTokens/            # Spiegelt tokens/ (vom Design-Agent gepflegt)
+StillMind/
+├── StillMindApp.swift           # @main, WindowGroup
+├── ContentView.swift            # Haupt-Layout
+├── ViewModels/
+│   └── MeditationViewModel.swift
+├── Views/
+│   ├── CircularTimerView.swift  # Fortschrittsring + Zeit
+│   └── DurationPickerView.swift # 3/5/10/15 Min.
+├── Models/
+│   └── MeditationSession.swift
+├── Services/
+│   ├── MeditationTimerEngine.swift  # Testbare Timer-Logik
+│   └── SessionStore.swift
+└── DesignTokens/
 ```
+
+## Design
+
+- Hintergrund: sanfter Gradient (Indigo → Violett, dark-mode-adaptiv)
+- Akzent: Teal/Mint für Start-Button
+- Timer-Ring: animierter `Circle().trim()` Fortschritt
+- Typografie: `.rounded` für Timer-Zahlen
 
 ## Entitlements
 
-- Keine speziellen Entitlements für Pilot (rein offline, UserDefaults)
-- App Sandbox implizit über App Store Distribution
-
-## Nicht-Ziele (Pilot)
-
-- iCloud-Sync
-- Widgets / Live Activities
-- Mehrere Notizen
-- Login / Backend
-- Push Notifications
+- Keine speziellen Entitlements (offline, keine Berechtigungen)
 
 ## Verwandte Dateien
 
-- PRD: [`prd/quicknote-ios.md`](../prd/quicknote-ios.md)
+- PRD: [`prd/stillmind.md`](../prd/stillmind.md)
 - Akzeptanzkriterien: [`spec/ACCEPTANCE.md`](./ACCEPTANCE.md)
-- Design-Tokens: [`tokens/`](../tokens/)
-- App Store: [`spec/APP-STORE.md`](./APP-STORE.md)

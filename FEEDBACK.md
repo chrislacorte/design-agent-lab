@@ -20,15 +20,16 @@ Trage hier deine Änderungswünsche ein. Der **Iteration-Bot** (und der Orchestr
 
 ---
 
-## Beispiel — Pilot bereit
+## 2026-08-19 — StillMind Meditations-App (Beispiel)
 
 **Status:** erledigt
 
 **Änderungen:**
-- iOS App Agent Lab Struktur angelegt
-- Pilot-App QuickNoteIOS scaffolded
+- Beispiel-Meditations-App StillMind implementiert
+- Timer 3/5/10/15 Min., Fortschrittsring, Session-Zähler
+- PRD: `prd/stillmind.md`
 
-**Nächste Idee:** Trage hier deine App-Idee ein — z. B.:
+**Nächste Idee:** Trage hier deine nächste App-Idee oder Feinjustierung ein.
 
 ```markdown
 ## 2026-08-19 — Meine Focus-App

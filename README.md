@@ -69,13 +69,18 @@ ios-app-agent-lab/
 
 Minimalistische Notiz-App für iOS 16+. Öffne `apps/QuickNoteIOS/QuickNoteIOS.xcodeproj` in Xcode auf deinem Mac.
 
+## Beispiel-App: StillMind (Meditation)
+
+Einfache Meditations-App mit Timer (3/5/10/15 Min.), Fortschrittsring, Pause und Session-Statistik.
+
 ```bash
-# Lokal bauen (auf Mac)
-cd apps/QuickNoteIOS
-xcodebuild -scheme QuickNoteIOS \
+cd apps/StillMind
+xcodebuild -scheme StillMind \
   -destination 'platform=iOS Simulator,name=iPhone 16' \
   build test
 ```
+
+Öffne `apps/StillMind/StillMind.xcodeproj` in Xcode.
 
 ## Ersten Cloud-Agent-Run starten
 
