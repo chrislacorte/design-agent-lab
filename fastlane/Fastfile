@@ -1,0 +1,51 @@
+# Fastlane — iOS App Agent Lab
+#
+# Voraussetzung: Apple Developer Account + GitHub Secrets konfiguriert
+# Siehe spec/BUILD-SURFACE.md
+
+default_platform(:ios)
+
+platform :ios do
+  desc "Build and upload to TestFlight (requires signing secrets)"
+  lane :beta do
+    setup_ci if ENV['CI']
+
+    build_app(
+      project: "apps/QuickNoteIOS/QuickNoteIOS.xcodeproj",
+      scheme: "QuickNoteIOS",
+      export_method: "app-store",
+      output_directory: "./build"
+    )
+
+    upload_to_testflight(
+      skip_waiting_for_build_processing: true
+    )
+  end
+
+  desc "Build and upload TrailCanvas to TestFlight"
+  lane :trailcanvas_beta do
+    setup_ci if ENV['CI']
+
+    build_app(
+      project: "apps/TrailCanvas/TrailCanvas.xcodeproj",
+      scheme: "TrailCanvas",
+      export_method: "app-store",
+      output_directory: "./build"
+    )
+
+    upload_to_testflight(
+      skip_waiting_for_build_processing: true
+    )
+  end
+
+  desc "Build unsigned TrailCanvas (CI / local dev)"
+  lane :trailcanvas_unsigned do
+    build_app(
+      project: "apps/TrailCanvas/TrailCanvas.xcodeproj",
+      scheme: "TrailCanvas",
+      skip_codesigning: true,
+      skip_archive: true,
+      destination: "generic/platform=iOS Simulator"
+    )
+  end
+end

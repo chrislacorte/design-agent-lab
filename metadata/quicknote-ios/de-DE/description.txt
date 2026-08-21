@@ -1,0 +1,12 @@
+QuickNote ist die minimalistische Notiz-App für unterwegs.
+
+Tippe sofort los — ohne Account, ohne Ablenkung. Dein Text wird automatisch gespeichert und ist beim nächsten Start wieder da.
+
+Funktionen:
+• Sofort tippen — kein Login nötig
+• Automatisches Speichern
+• Zeichenzähler
+• Dark Mode
+• Komplett offline — deine Daten bleiben auf dem Gerät
+
+Perfekt für schnelle Gedanken, Einkaufslisten oder Todo-Notizen.

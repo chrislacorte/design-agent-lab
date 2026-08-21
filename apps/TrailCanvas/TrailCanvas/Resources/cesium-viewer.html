@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>TrailCanvas</title>
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+  <style>
+    html, body, #cesiumContainer {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #050810;
+    }
+    .cesium-viewer-bottom { display: none !important; }
+    .cesium-viewer-toolbar { display: none !important; }
+    .cesium-viewer-fullscreenContainer { display: none !important; }
+    .cesium-widget-credits { opacity: 0.35; font-size: 10px !important; }
+  </style>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+  <script>
+    const viewer = new Cesium.Viewer('cesiumContainer', {
+      animation: false,
+      timeline: false,
+      baseLayerPicker: false,
+      geocoder: false,
+      homeButton: false,
+      sceneModePicker: false,
+      navigationHelpButton: false,
+      fullscreenButton: false,
+      infoBox: false,
+      selectionIndicator: false,
+      terrainProvider: new Cesium.EllipsoidTerrainProvider(),
+      skyBox: false,
+      skyAtmosphere: new Cesium.SkyAtmosphere()
+    });
+
+    viewer.scene.backgroundColor = Cesium.Color.fromCssColorString('#050810');
+    viewer.scene.globe.enableLighting = true;
+    viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#0c1220');
+    viewer.scene.fog.enabled = true;
+    viewer.scene.fog.density = 0.00015;
+    viewer.scene.postProcessStages.bloom.enabled = true;
+    viewer.scene.postProcessStages.bloom.uniforms.glowOnly = false;
+    viewer.scene.postProcessStages.bloom.uniforms.contrast = 128;
+    viewer.scene.postProcessStages.bloom.uniforms.brightness = -0.2;
+    viewer.scene.postProcessStages.bloom.uniforms.delta = 1.2;
+    viewer.scene.postProcessStages.bloom.uniforms.sigma = 3.5;
+    viewer.scene.postProcessStages.bloom.uniforms.stepSize = 1.0;
+
+    const palette = [
+      Cesium.Color.fromCssColorString('#00E5A0'),
+      Cesium.Color.fromCssColorString('#5EEAD4'),
+      Cesium.Color.fromCssColorString('#A78BFA'),
+      Cesium.Color.fromCssColorString('#FF6B6B'),
+      Cesium.Color.fromCssColorString('#FBBF24')
+    ];
+
+    function hashHue(id) {
+      let h = 0;
+      for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+      return palette[h % palette.length];
+    }
+
+    function positionsFromCoords(coords) {
+      return coords.map(c => Cesium.Cartesian3.fromDegrees(c[0], c[1], (c[2] || 0) + 8));
+    }
+
+    function renderTrack(payload) {
+      viewer.entities.removeAll();
+      const coords = payload.coordinates || [];
+      if (coords.length < 2) return;
+
+      const positions = positionsFromCoords(coords);
+      const accent = hashHue(payload.id || 'track');
+      const glow = accent.withAlpha(0.85);
+      const ribbon = accent.withAlpha(0.35);
+
+      viewer.entities.add({
+        polyline: {
+          positions,
+          width: 14,
+          material: new Cesium.PolylineGlowMaterialProperty({
+            glowPower: 0.25,
+            taperPower: 0.5,
+            color: glow
+          }),
+          clampToGround: false
+        }
+      });
+
+      viewer.entities.add({
+        corridor: {
+          positions,
+          width: 28,
+          height: 40,
+          extrudedHeight: 0,
+          material: ribbon,
+          outline: false
+        }
+      });
+
+      for (let i = 0; i < positions.length; i += Math.max(1, Math.floor(positions.length / 12))) {
+        viewer.entities.add({
+          position: positions[i],
+          point: {
+            pixelSize: 10,
+            color: accent,
+            outlineColor: Cesium.Color.WHITE.withAlpha(0.6),
+            outlineWidth: 1
+          }
+        });
+      }
+
+      const start = positions[0];
+      const end = positions[positions.length - 1];
+      viewer.entities.add({
+        position: start,
+        label: {
+          text: 'Start',
+          font: '600 13px -apple-system, sans-serif',
+          fillColor: Cesium.Color.WHITE,
+          outlineColor: Cesium.Color.BLACK,
+          outlineWidth: 2,
+          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+          pixelOffset: new Cesium.Cartesian2(0, -18)
+        }
+      });
+      viewer.entities.add({
+        position: end,
+        label: {
+          text: 'Ziel',
+          font: '600 13px -apple-system, sans-serif',
+          fillColor: Cesium.Color.WHITE,
+          outlineColor: Cesium.Color.BLACK,
+          outlineWidth: 2,
+          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+          pixelOffset: new Cesium.Cartesian2(0, -18)
+        }
+      });
+
+      viewer.flyTo(viewer.entities, {
+        duration: 1.8,
+        offset: new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-45), 0)
+      });
+    }
+
+    function renderGallery(sessions) {
+      viewer.entities.removeAll();
+      if (!sessions || sessions.length === 0) return;
+
+      sessions.forEach((session, index) => {
+        const coords = session.coordinates || [];
+        if (coords.length < 2) return;
+        const positions = positionsFromCoords(coords);
+        const accent = hashHue(session.id || String(index));
+        viewer.entities.add({
+          polyline: {
+            positions,
+            width: 6 + (index % 3) * 2,
+            material: new Cesium.PolylineGlowMaterialProperty({
+              glowPower: 0.15,
+              color: accent.withAlpha(0.75)
+            }),
+            clampToGround: false
+          }
+        });
+      });
+
+      viewer.flyTo(viewer.entities, {
+        duration: 2.2,
+        offset: new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-55), 0)
+      });
+    }
+
+    window.renderTrack = renderTrack;
+    window.renderGallery = renderGallery;
+
+    window.webkit?.messageHandlers?.bridge?.postMessage({ type: 'ready' });
+  </script>
+</body>
+</html>

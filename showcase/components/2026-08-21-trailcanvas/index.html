@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TrailCanvas — 3D Walk Art Prototype</title>
+  <link rel="stylesheet" href="../../../tokens/design-tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #050810;
+      color: #e8edf7;
+    }
+    .shell {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+    }
+    header, footer {
+      padding: 1rem 1.25rem;
+      background: rgba(8, 12, 22, 0.92);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    footer { border-top: 1px solid rgba(255,255,255,0.08); border-bottom: none; }
+    h1 { margin: 0; font-size: 1.25rem; color: #00E5A0; }
+    p { margin: 0.35rem 0 0; color: rgba(255,255,255,0.65); font-size: 0.9rem; }
+    #viewer { min-height: 70vh; }
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary { background: #00E5A0; color: #041018; }
+    .secondary { background: transparent; color: #A78BFA; border: 1px solid rgba(167,139,250,0.7); }
+  </style>
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <h1>TrailCanvas Prototype</h1>
+      <p>Session-Spur → leuchtendes 3D-Kunstwerk (CesiumJS). Demo-Route: Berlin-Mitte.</p>
+      <div class="actions">
+        <button class="primary" id="btnTrack">Einzelne Spur anzeigen</button>
+        <button class="secondary" id="btnGallery">Galerie (3 Tage)</button>
+      </div>
+    </header>
+    <div id="viewer"></div>
+    <footer>
+      <p>iOS MVP: Swift + WKWebView · Kein permanentes GPS-Tracking · On-device Speicherung</p>
+    </footer>
+  </div>
+  <script src="cesium-demo.js"></script>
+</body>
+</html>
