@@ -1,0 +1,11 @@
+TrailCanvas verwandelt deine Spaziergänge in leuchtende 3D-Kunstwerke auf einem Globus.
+
+Starte eine Spur-Session, gehe ein paar Schritte — und sieh deine Route als leuchtendes 3D-Kunstwerk. TrailCanvas zeichnet Standort und Schritte nur während einer aktiven Session auf, nicht im Hintergrund.
+
+Features:
+• Session-basiertes Tracking — du entscheidest, wann aufgezeichnet wird
+• Schöne 3D-Visualisierung mit CesiumJS (Globus, Glow, Bloom)
+• Galerie deiner gespeicherten Tages-Kunstwerke
+• Alles bleibt auf dem Gerät — kein Cloud-Tracking
+
+Ideal für alle, die Bewegung kreativ festhalten möchten, ohne permanentes Fitness-Tracking.

@@ -1,40 +1,40 @@
-# Akzeptanzkriterien — QuickNoteIOS (Pilot)
-
-Definition of Done für den ersten End-to-End-Agent-Loop.
+# Akzeptanzkriterien — TrailCanvas (MVP)
 
 ## Funktional
 
-- [x] App startet mit leerem oder gespeichertem Textfeld
-- [x] Eingegebener Text wird in UserDefaults persistiert
-- [x] Nach App-Neustart ist der letzte Text wieder vorhanden
-- [x] „Löschen"-Button leert Text und Speicher
-- [x] Zeichenzähler zeigt aktuelle Länge
+- [x] Nutzer kann Spur-Session starten und beenden
+- [x] Schritte und Distanz werden während Session angezeigt
+- [x] GPS-Punkte nur in aktiver Session (kein Background-Tracking)
+- [x] Nach Session: 3D-Vorschau via CesiumJS
+- [x] Nutzer kann Kunstwerk explizit speichern oder verwerfen
+- [x] Galerie zeigt gespeicherte Spuren
+- [x] Kunstwerk löschen möglich
+- [x] Demo-Spur für Simulator ohne GPS
+
+## Datenschutz
+
+- [x] `NSLocationWhenInUseUsageDescription` gesetzt
+- [x] Kein `UIBackgroundModes: location`
+- [x] Persistenz nur für explizit gespeicherte Kunstwerke
+- [x] `PrivacyInfo.xcprivacy` für UserDefaults
 
 ## UI / Design
 
-- [x] Nutzt Design-Tokens aus `tokens/` (Farben, Typografie)
-- [x] Dark Mode unterstützt (system adaptive)
-- [x] Safe Area respektiert
-- [x] Navigation Bar mit Titel „QuickNote"
+- [x] Dark-Mode-first Aurora-Ästhetik
+- [x] Tab-Navigation (Spur / Galerie)
+- [x] VoiceOver-Labels auf Hauptaktionen
+- [x] Dynamic Type über system fonts
 
 ## Technisch
 
-- [ ] Kompiliert auf `macos-latest` via GitHub Actions (iOS Simulator)
-- [x] Unit-Tests für `NoteStore` vorhanden
-- [x] `PrivacyInfo.xcprivacy` für UserDefaults
-- [x] Deployment Target iOS 16.0
+- [ ] Kompiliert via GitHub Actions (`TrailCanvas` Scheme)
+- [x] Unit-Tests für `WalkStore`
+- [x] CesiumJS in gebündeltem HTML + WKWebView Bridge
+- [x] Web-Prototyp unter `showcase/components/2026-08-21-trailcanvas/`
 
-## Agent-Loop
+## Release (Phase 2 — manuell auf Mac)
 
-- [x] `spec/APP.md` beschreibt App-Typ und Architektur
-- [x] `prd/quicknote-ios.md` enthält Produktanforderungen
-- [x] `FEEDBACK.md` als Kanal für Feinjustierung
-- [x] `AGENT-PROMPTS.md` mit Orchestrator + SubAgent-Rollen
-- [x] `AGENTS.md` mit Iteration-Bot-Regeln
-
-## Release (Phase 3 — optional)
-
-- [ ] Code Signing in CI (Secrets konfiguriert)
-- [ ] App Store Metadata ausgefüllt
-- [ ] Screenshots für App Store Connect (6.7", 6.5", iPad)
-- [ ] TestFlight-Build hochgeladen
+- [ ] Apple Developer Team ID in Xcode
+- [ ] App Icon 1024×1024
+- [ ] TestFlight via fastlane
+- [ ] App Store Review Einreichung

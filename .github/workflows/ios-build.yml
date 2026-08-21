@@ -10,13 +10,22 @@ on:
       - main
   workflow_dispatch:
 
-defaults:
-  run:
-    working-directory: apps/QuickNoteIOS
-
 jobs:
   build-and-test:
     runs-on: macos-latest
+    strategy:
+      matrix:
+        include:
+          - app: QuickNoteIOS
+            project: QuickNoteIOS
+            scheme: QuickNoteIOS
+          - app: TrailCanvas
+            project: TrailCanvas
+            scheme: TrailCanvas
+
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
 
     steps:
       - name: Checkout
@@ -28,14 +37,11 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
-      - name: List available simulators
-        run: xcrun simctl list devices available
-
-      - name: Build and test QuickNoteIOS
+      - name: Build and test ${{ matrix.scheme }}
         run: |
           xcodebuild \
-            -project QuickNoteIOS.xcodeproj \
-            -scheme QuickNoteIOS \
+            -project ${{ matrix.project }}.xcodeproj \
+            -scheme ${{ matrix.scheme }} \
             -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
             -configuration Debug \
             -derivedDataPath build/DerivedData \
@@ -43,11 +49,11 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             test
 
-      - name: Build Release for artifact
+      - name: Build Release artifact
         run: |
           xcodebuild \
-            -project QuickNoteIOS.xcodeproj \
-            -scheme QuickNoteIOS \
+            -project ${{ matrix.project }}.xcodeproj \
+            -scheme ${{ matrix.scheme }} \
             -destination 'generic/platform=iOS' \
             -configuration Release \
             -derivedDataPath build/DerivedData \
@@ -58,14 +64,6 @@ jobs:
       - name: Upload app bundle
         uses: actions/upload-artifact@v4
         with:
-          name: QuickNoteIOS-app
-          path: apps/QuickNoteIOS/build/DerivedData/Build/Products/Release-iphoneos/QuickNoteIOS.app
+          name: ${{ matrix.scheme }}-app
+          path: apps/${{ matrix.app }}/build/DerivedData/Build/Products/Release-iphoneos/${{ matrix.scheme }}.app
           if-no-files-found: error
-
-      - name: Upload test results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ios-test-results
-          path: apps/QuickNoteIOS/build/DerivedData/Logs/Test/
-          if-no-files-found: ignore

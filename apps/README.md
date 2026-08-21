@@ -5,6 +5,7 @@ Jede App lebt in einem eigenen Ordner mit Xcode-Projekt.
 | App | Pfad | Deployment | Status |
 |-----|------|------------|--------|
 | QuickNoteIOS | `apps/QuickNoteIOS/` | iOS 16.0 | Pilot |
+| TrailCanvas | `apps/TrailCanvas/` | iOS 16.0 | MVP — Walk → 3D Art |
 
 ## Neues App-Scaffold (Architect-SubAgent)
 

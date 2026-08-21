@@ -1,11 +1,11 @@
-# App-Spezifikation — QuickNoteIOS (Pilot)
+# App-Spezifikation — TrailCanvas
 
 ## App-Typ
 
-**Single-Screen App** (`NavigationStack`)
+**Tab-App** (`TabView`) mit zwei Tabs:
 
-- Eine Hauptansicht mit Texteditor
-- Navigation Bar mit Titel und Zeichenzähler
+1. **Spur** — Session starten/stoppen, Live-Stats
+2. **Galerie** — gespeicherte 3D-Kunstwerke
 
 ## Zielplattform
 
@@ -13,38 +13,44 @@
 |-------------|------|
 | Plattform | iOS (iPhone + iPad) |
 | Mindestversion | iOS 16.0 |
-| Sprache UI | Deutsch (primär) |
+| Sprache UI | Deutsch |
 | Distribution | App Store (Ziel) |
-| Orientierung | Portrait (primär), iPad auch Landscape |
 
 ## Architektur
 
 ```
-QuickNoteIOS/
-├── QuickNoteIOSApp.swift    # @main, WindowGroup
-├── ContentView.swift        # Haupt-UI
-├── QuickNoteViewModel.swift
-├── Models/Note.swift
-├── Services/NoteStore.swift # UserDefaults-Persistenz
-└── DesignTokens/            # Spiegelt tokens/ (vom Design-Agent gepflegt)
+TrailCanvas/
+├── TrailCanvasApp.swift
+├── ContentView.swift              # TabView
+├── ViewModels/
+│   ├── WalkViewModel.swift        # Session lifecycle
+│   └── GalleryViewModel.swift
+├── Services/
+│   ├── LocationTracker.swift      # CoreLocation (session-only)
+│   ├── StepCounter.swift          # CMPedometer
+│   └── WalkStore.swift            # UserDefaults persistence
+├── Views/
+│   ├── WalkView.swift
+│   ├── GalleryView.swift
+│   ├── ArtworkPreviewView.swift
+│   └── CesiumArtView.swift        # WKWebView bridge
+├── Models/
+│   ├── WalkSession.swift
+│   └── TrackPoint.swift
+└── Resources/
+    └── cesium-viewer.html         # CesiumJS renderer
 ```
 
-## Entitlements
+## Entitlements & Berechtigungen
 
-- Keine speziellen Entitlements für Pilot (rein offline, UserDefaults)
-- App Sandbox implizit über App Store Distribution
+| Berechtigung | Key | Nutzung |
+|--------------|-----|---------|
+| Standort (When In Use) | `NSLocationWhenInUseUsageDescription` | Nur während aktiver Spur |
+| Bewegung | `NSMotionUsageDescription` | Schrittzählung via CMPedometer |
 
-## Nicht-Ziele (Pilot)
-
-- iCloud-Sync
-- Widgets / Live Activities
-- Mehrere Notizen
-- Login / Backend
-- Push Notifications
+Kein `UIBackgroundModes: location`.
 
 ## Verwandte Dateien
 
-- PRD: [`prd/quicknote-ios.md`](../prd/quicknote-ios.md)
-- Akzeptanzkriterien: [`spec/ACCEPTANCE.md`](./ACCEPTANCE.md)
-- Design-Tokens: [`tokens/`](../tokens/)
-- App Store: [`spec/APP-STORE.md`](./APP-STORE.md)
+- PRD: [`prd/trailcanvas.md`](../prd/trailcanvas.md)
+- Web-Prototyp: [`showcase/components/2026-08-21-trailcanvas/`](../showcase/components/2026-08-21-trailcanvas/)

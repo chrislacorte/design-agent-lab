@@ -22,11 +22,27 @@ platform :ios do
     )
   end
 
-  desc "Build unsigned (CI / local dev)"
-  lane :build_unsigned do
+  desc "Build and upload TrailCanvas to TestFlight"
+  lane :trailcanvas_beta do
+    setup_ci if ENV['CI']
+
     build_app(
-      project: "apps/QuickNoteIOS/QuickNoteIOS.xcodeproj",
-      scheme: "QuickNoteIOS",
+      project: "apps/TrailCanvas/TrailCanvas.xcodeproj",
+      scheme: "TrailCanvas",
+      export_method: "app-store",
+      output_directory: "./build"
+    )
+
+    upload_to_testflight(
+      skip_waiting_for_build_processing: true
+    )
+  end
+
+  desc "Build unsigned TrailCanvas (CI / local dev)"
+  lane :trailcanvas_unsigned do
+    build_app(
+      project: "apps/TrailCanvas/TrailCanvas.xcodeproj",
+      scheme: "TrailCanvas",
       skip_codesigning: true,
       skip_archive: true,
       destination: "generic/platform=iOS Simulator"
