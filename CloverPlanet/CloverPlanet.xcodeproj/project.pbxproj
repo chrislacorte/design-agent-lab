@@ -1,0 +1,488 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		028CF1A62CC87A9C9198C113 /* CloverPlanetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E1A88B1E538C5DAEBC35083 /* CloverPlanetApp.swift */; };
+		3AF0E8C8E8DFE7D4DC4342DC /* PlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E37A92458B3142BF492A7234 /* PlayView.swift */; };
+		81BC9B81807B4CE9DA9B94B1 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AEC0A4289577F8E4D5D0E04 /* RootView.swift */; };
+		6AEA058D3D6EEAC96EC2DA6C /* SettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D83FE3214FF75D56AC599C33 /* SettingsSheet.swift */; };
+		7297C162C933264788B5D622 /* AmbientMusicEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7BBE13F283CFE7864CD0800 /* AmbientMusicEngine.swift */; };
+		FB36E99C685620FD0DF5A422 /* ControlMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B6E277FED55C6C60E5B9C7 /* ControlMode.swift */; };
+		3D9204B8AAB5BB526380F608 /* FoundMoment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FF2EE5F8712D5CE9F57051B /* FoundMoment.swift */; };
+		B6489A1173A19EAFF60AA5BF /* GameSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ABC1703078D31C773C82C96 /* GameSession.swift */; };
+		0419D7B8F3CD7DAA9B018EAD /* MagnifierButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47FEDB40D0F73F5740B51E0F /* MagnifierButton.swift */; };
+		9AA1D9F0C531996EF9D2FCF4 /* VirtualJoystick.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ACE436C83428EE7B77D9B1F /* VirtualJoystick.swift */; };
+		4789B34120CD0F881AAB3722 /* WalkMotionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2555CFC06D2F443ED6EE36A0 /* WalkMotionManager.swift */; };
+		2A282CAD8C9A4F2E91869229 /* PrivacyCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39155086BAD18A79CF716318 /* PrivacyCopy.swift */; };
+		A6BA09EB7A55E2E88CD9B596 /* CameraRig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FBBF8DBCF787511C6B4A370 /* CameraRig.swift */; };
+		0DD014A2AD04B4A97031AD31 /* CharacterEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B19A160A1EC886D9CE79E9E /* CharacterEntity.swift */; };
+		B0FEF9CA1B7499399E457490 /* Chunk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBA731E7C05243828F333A6 /* Chunk.swift */; };
+		CE5B97F9C690DF83CC1B2022 /* ChunkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AD4CB25712E30251EFCB15 /* ChunkManager.swift */; };
+		3B8B2BF21ECB1A6CABEDBF9E /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12561130E24DCFBEF55A52F0 /* Palette.swift */; };
+		1865A44F92253D25C47CEAEF /* PlanetWorld.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD07922450A08371885A9711 /* PlanetWorld.swift */; };
+		17EFD1B1D002FB38C9A5C4CC /* TerrainMesh.swift in Sources */ = {isa = PBXBuildFile; fileRef = 449A74330AF06515CED13A9F /* TerrainMesh.swift */; };
+		9DA254217C9EF68D88D0F8AB /* VegetationFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC27A2E6B9FBFCB7C188CEA /* VegetationFactory.swift */; };
+		73E71D6F3A9C82C0DE0EF2C8 /* WorldSeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BD9A6443B6DD94FFB8D0C4B /* WorldSeed.swift */; };
+		A6070B9CF28E71610AA267AE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A790BB479B2477E3A634A1EB /* Assets.xcassets */; };
+		0B986C876E3EC44800452396 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C45E8EE69BEC76964CA40C2E /* PrivacyInfo.xcprivacy */; };
+		FCCB5918461CA23DAE1FF5F1 /* RealityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 70EE05C1052A6E488982E4B1 /* RealityKit.framework */; };
+		6BED59788227E501E82425E2 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6B3016F92D46D1CC3FB1C398 /* SwiftUI.framework */; };
+		8161FF0F7460C550F2D6549D /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 829A75429A41187D66F99CD3 /* AVFoundation.framework */; };
+		84B455DD250E961F8726605C /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 19C2369CEF7E63549CA59048 /* CoreMotion.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		94AF464E0241672A950FA3A3 /* Clover Planet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Clover Planet.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B15A13ACECE86FF5B996CE6C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C45E8EE69BEC76964CA40C2E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A790BB479B2477E3A634A1EB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		70EE05C1052A6E488982E4B1 /* RealityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = RealityKit.framework; path = System/Library/Frameworks/RealityKit.framework; sourceTree = SDKROOT; };
+		6B3016F92D46D1CC3FB1C398 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		829A75429A41187D66F99CD3 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		19C2369CEF7E63549CA59048 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
+		7E1A88B1E538C5DAEBC35083 /* CloverPlanetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloverPlanetApp.swift; sourceTree = "<group>"; };
+		E37A92458B3142BF492A7234 /* PlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayView.swift; sourceTree = "<group>"; };
+		8AEC0A4289577F8E4D5D0E04 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		D83FE3214FF75D56AC599C33 /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
+		F7BBE13F283CFE7864CD0800 /* AmbientMusicEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientMusicEngine.swift; sourceTree = "<group>"; };
+		E1B6E277FED55C6C60E5B9C7 /* ControlMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlMode.swift; sourceTree = "<group>"; };
+		4FF2EE5F8712D5CE9F57051B /* FoundMoment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoundMoment.swift; sourceTree = "<group>"; };
+		4ABC1703078D31C773C82C96 /* GameSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSession.swift; sourceTree = "<group>"; };
+		47FEDB40D0F73F5740B51E0F /* MagnifierButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagnifierButton.swift; sourceTree = "<group>"; };
+		9ACE436C83428EE7B77D9B1F /* VirtualJoystick.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualJoystick.swift; sourceTree = "<group>"; };
+		2555CFC06D2F443ED6EE36A0 /* WalkMotionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkMotionManager.swift; sourceTree = "<group>"; };
+		39155086BAD18A79CF716318 /* PrivacyCopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyCopy.swift; sourceTree = "<group>"; };
+		2FBBF8DBCF787511C6B4A370 /* CameraRig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraRig.swift; sourceTree = "<group>"; };
+		0B19A160A1EC886D9CE79E9E /* CharacterEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterEntity.swift; sourceTree = "<group>"; };
+		1CBA731E7C05243828F333A6 /* Chunk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chunk.swift; sourceTree = "<group>"; };
+		96AD4CB25712E30251EFCB15 /* ChunkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChunkManager.swift; sourceTree = "<group>"; };
+		12561130E24DCFBEF55A52F0 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		DD07922450A08371885A9711 /* PlanetWorld.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanetWorld.swift; sourceTree = "<group>"; };
+		449A74330AF06515CED13A9F /* TerrainMesh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerrainMesh.swift; sourceTree = "<group>"; };
+		5EC27A2E6B9FBFCB7C188CEA /* VegetationFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VegetationFactory.swift; sourceTree = "<group>"; };
+		2BD9A6443B6DD94FFB8D0C4B /* WorldSeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldSeed.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		424153ED3CD079DB4DB459AF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FCCB5918461CA23DAE1FF5F1 /* RealityKit.framework in Frameworks */,
+				6BED59788227E501E82425E2 /* SwiftUI.framework in Frameworks */,
+				8161FF0F7460C550F2D6549D /* AVFoundation.framework in Frameworks */,
+				84B455DD250E961F8726605C /* CoreMotion.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				F5B09FA5D8F0D42B80FC75D6 /* CloverPlanet */,
+				B687106895D06AA330DAFED5 /* Frameworks */,
+				2F3A6B1E78F896718625FF06 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2F3A6B1E78F896718625FF06 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				94AF464E0241672A950FA3A3 /* Clover Planet.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B687106895D06AA330DAFED5 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				70EE05C1052A6E488982E4B1 /* RealityKit.framework */,
+				6B3016F92D46D1CC3FB1C398 /* SwiftUI.framework */,
+				829A75429A41187D66F99CD3 /* AVFoundation.framework */,
+				19C2369CEF7E63549CA59048 /* CoreMotion.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F5B09FA5D8F0D42B80FC75D6 /* CloverPlanet */ = {
+			isa = PBXGroup;
+			children = (
+				D1D0524B025E57AFFF263442 /* App */,
+				348F96D797C63164F6588C42 /* Game */,
+				AAD1C13C59AC3289473E38DF /* Input */,
+				5CBDC45B99363EC10AB71C0F /* World */,
+				E45F76C2D80FAD483876517A /* Audio */,
+				C4016A80562B91B1B2A94018 /* Privacy */,
+				887A6F90336FF23D95C3914B /* Resources */,
+				B15A13ACECE86FF5B996CE6C /* Info.plist */,
+				C45E8EE69BEC76964CA40C2E /* PrivacyInfo.xcprivacy */,
+			);
+			path = CloverPlanet;
+			sourceTree = "<group>";
+		};
+		D1D0524B025E57AFFF263442 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				7E1A88B1E538C5DAEBC35083 /* CloverPlanetApp.swift */,
+				E37A92458B3142BF492A7234 /* PlayView.swift */,
+				8AEC0A4289577F8E4D5D0E04 /* RootView.swift */,
+				D83FE3214FF75D56AC599C33 /* SettingsSheet.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		348F96D797C63164F6588C42 /* Game */ = {
+			isa = PBXGroup;
+			children = (
+				E1B6E277FED55C6C60E5B9C7 /* ControlMode.swift */,
+				4FF2EE5F8712D5CE9F57051B /* FoundMoment.swift */,
+				4ABC1703078D31C773C82C96 /* GameSession.swift */,
+			);
+			path = Game;
+			sourceTree = "<group>";
+		};
+		AAD1C13C59AC3289473E38DF /* Input */ = {
+			isa = PBXGroup;
+			children = (
+				47FEDB40D0F73F5740B51E0F /* MagnifierButton.swift */,
+				9ACE436C83428EE7B77D9B1F /* VirtualJoystick.swift */,
+				2555CFC06D2F443ED6EE36A0 /* WalkMotionManager.swift */,
+			);
+			path = Input;
+			sourceTree = "<group>";
+		};
+		5CBDC45B99363EC10AB71C0F /* World */ = {
+			isa = PBXGroup;
+			children = (
+				2FBBF8DBCF787511C6B4A370 /* CameraRig.swift */,
+				0B19A160A1EC886D9CE79E9E /* CharacterEntity.swift */,
+				1CBA731E7C05243828F333A6 /* Chunk.swift */,
+				96AD4CB25712E30251EFCB15 /* ChunkManager.swift */,
+				12561130E24DCFBEF55A52F0 /* Palette.swift */,
+				DD07922450A08371885A9711 /* PlanetWorld.swift */,
+				449A74330AF06515CED13A9F /* TerrainMesh.swift */,
+				5EC27A2E6B9FBFCB7C188CEA /* VegetationFactory.swift */,
+				2BD9A6443B6DD94FFB8D0C4B /* WorldSeed.swift */,
+			);
+			path = World;
+			sourceTree = "<group>";
+		};
+		E45F76C2D80FAD483876517A /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				F7BBE13F283CFE7864CD0800 /* AmbientMusicEngine.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		C4016A80562B91B1B2A94018 /* Privacy */ = {
+			isa = PBXGroup;
+			children = (
+				39155086BAD18A79CF716318 /* PrivacyCopy.swift */,
+			);
+			path = Privacy;
+			sourceTree = "<group>";
+		};
+		887A6F90336FF23D95C3914B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A790BB479B2477E3A634A1EB /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9A82B66CF946D0DE0EDF4BBD /* CloverPlanet */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2F62AAE534BA46EC59716F3 /* Build configuration list for PBXNativeTarget "CloverPlanet" */;
+			buildPhases = (
+				7A70D71C385290AF96BF1031 /* Sources */,
+				424153ED3CD079DB4DB459AF /* Frameworks */,
+				285BB1C1430063331E9F5DD0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CloverPlanet;
+			productName = "Clover Planet";
+			productReference = 94AF464E0241672A950FA3A3 /* Clover Planet.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0277372588FEDECCBCAC1151 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					9A82B66CF946D0DE0EDF4BBD = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "CloverPlanet" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 2F3A6B1E78F896718625FF06 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9A82B66CF946D0DE0EDF4BBD /* CloverPlanet */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		285BB1C1430063331E9F5DD0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A6070B9CF28E71610AA267AE /* Assets.xcassets in Resources */,
+				0B986C876E3EC44800452396 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7A70D71C385290AF96BF1031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				028CF1A62CC87A9C9198C113 /* CloverPlanetApp.swift in Sources */,
+				3AF0E8C8E8DFE7D4DC4342DC /* PlayView.swift in Sources */,
+				81BC9B81807B4CE9DA9B94B1 /* RootView.swift in Sources */,
+				6AEA058D3D6EEAC96EC2DA6C /* SettingsSheet.swift in Sources */,
+				7297C162C933264788B5D622 /* AmbientMusicEngine.swift in Sources */,
+				FB36E99C685620FD0DF5A422 /* ControlMode.swift in Sources */,
+				3D9204B8AAB5BB526380F608 /* FoundMoment.swift in Sources */,
+				B6489A1173A19EAFF60AA5BF /* GameSession.swift in Sources */,
+				0419D7B8F3CD7DAA9B018EAD /* MagnifierButton.swift in Sources */,
+				9AA1D9F0C531996EF9D2FCF4 /* VirtualJoystick.swift in Sources */,
+				4789B34120CD0F881AAB3722 /* WalkMotionManager.swift in Sources */,
+				2A282CAD8C9A4F2E91869229 /* PrivacyCopy.swift in Sources */,
+				A6BA09EB7A55E2E88CD9B596 /* CameraRig.swift in Sources */,
+				0DD014A2AD04B4A97031AD31 /* CharacterEntity.swift in Sources */,
+				B0FEF9CA1B7499399E457490 /* Chunk.swift in Sources */,
+				CE5B97F9C690DF83CC1B2022 /* ChunkManager.swift in Sources */,
+				3B8B2BF21ECB1A6CABEDBF9E /* Palette.swift in Sources */,
+				1865A44F92253D25C47CEAEF /* PlanetWorld.swift in Sources */,
+				17EFD1B1D002FB38C9A5C4CC /* TerrainMesh.swift in Sources */,
+				9DA254217C9EF68D88D0F8AB /* VegetationFactory.swift in Sources */,
+				73E71D6F3A9C82C0DE0EF2C8 /* WorldSeed.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C19BB360D63F1BA9F02BAB59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+
+			};
+			name = Debug;
+		};
+		88A29AB70C762FCDF6D9A1D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		331C5106741EE8E14B752D88 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CloverPlanet/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.cloverplanet.game;
+				PRODUCT_NAME = "Clover Planet";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+
+			};
+			name = Debug;
+		};
+		256639833029BCA847F093AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CloverPlanet/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.cloverplanet.game;
+				PRODUCT_NAME = "Clover Planet";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "CloverPlanet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C19BB360D63F1BA9F02BAB59 /* Debug */,
+				88A29AB70C762FCDF6D9A1D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2F62AAE534BA46EC59716F3 /* Build configuration list for PBXNativeTarget "CloverPlanet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				331C5106741EE8E14B752D88 /* Debug */,
+				256639833029BCA847F093AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0277372588FEDECCBCAC1151 /* Project object */;
+}

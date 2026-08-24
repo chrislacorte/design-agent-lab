@@ -2,6 +2,10 @@
 
 Ein Test-Setup für **Cursor Cloud Agents**: Du gibst Design-Vorgaben (Bild oder Text), der Agent hält deinen Stil in `STYLE.md` fest und setzt wiederholt Frontend-Komponenten im Showcase um — nachvollziehbar in Git, nicht als Black Box.
 
+## Clover Planet
+
+iOS meadow-planet game (SwiftUI + RealityKit): see [CloverPlanet/README.md](./CloverPlanet/README.md).
+
 ## Was der Agent macht
 
 1. Liest `STYLE.md` und `tokens/design-tokens.css`
