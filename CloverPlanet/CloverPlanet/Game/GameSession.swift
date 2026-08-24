@@ -10,23 +10,35 @@ final class GameSession {
     var controlMode: ControlMode
     var walkSensitivity: Float
     var hasSeenIntro: Bool
+    var threeLeafCount: Int
+    var fourLeafCount: Int
+    var recentKinds: [CloverKind]
 
     var joystick: SIMD2<Float> = .zero
     var isMagnifying = false
     var isPaused = false
     var showSettings = false
+    var showCollection = false
     var pickAvailable = false
-    var foundMoment: FoundMoment?
+    var nearbyInspectCount = 0
+    var focusedClover: FocusedClover?
+    var specimen: SpecimenMoment?
     var sceneActive = true
     var motionDenied = false
     var walkHardwareAvailable = true
     var cameraYaw: Float = 0
+    var cycleInspectRequested = false
 
     let music = AmbientMusicEngine()
     let walk = WalkMotionManager()
 
-    private var findCount = 0
-    private var foundClearAt: Date?
+    private var fourFindCount = 0
+    private var threeFindCount = 0
+    private var specimenClearAt: Date?
+
+    var totalCollected: Int { threeLeafCount + fourLeafCount }
+    var isShowingSpecimen: Bool { specimen != nil }
+    var movementLocked: Bool { isPaused || isShowingSpecimen }
 
     init() {
         let defaults = UserDefaults.standard
@@ -51,6 +63,13 @@ final class GameSession {
             walkSensitivity = 1.0
         }
         hasSeenIntro = defaults.bool(forKey: Keys.hasSeenIntro)
+        threeLeafCount = defaults.integer(forKey: Keys.threeLeafCount)
+        fourLeafCount = defaults.integer(forKey: Keys.fourLeafCount)
+        if let rawKinds = defaults.array(forKey: Keys.recentCloverKinds) as? [String] {
+            recentKinds = rawKinds.compactMap(CloverKind.init(rawValue:))
+        } else {
+            recentKinds = []
+        }
 
         walkHardwareAvailable = walk.isStepHardwareAvailable
         walk.setSensitivity(walkSensitivity)
@@ -71,6 +90,9 @@ final class GameSession {
         defaults.set(controlMode.rawValue, forKey: Keys.controlMode)
         defaults.set(walkSensitivity, forKey: Keys.walkSensitivity)
         defaults.set(hasSeenIntro, forKey: Keys.hasSeenIntro)
+        defaults.set(threeLeafCount, forKey: Keys.threeLeafCount)
+        defaults.set(fourLeafCount, forKey: Keys.fourLeafCount)
+        defaults.set(recentKinds.map(\.rawValue), forKey: Keys.recentCloverKinds)
     }
 
     func completeIntro() {
@@ -109,10 +131,28 @@ final class GameSession {
 
     func closeSettings() {
         showSettings = false
-        isPaused = false
-        if controlMode == .walk, sceneActive {
+        isPaused = showCollection
+        if controlMode == .walk, sceneActive, !movementLocked {
             _ = walk.start()
         }
+    }
+
+    func openCollection() {
+        showCollection = true
+        isPaused = true
+        walk.stop()
+    }
+
+    func closeCollection() {
+        showCollection = false
+        isPaused = showSettings
+        if controlMode == .walk, sceneActive, !movementLocked {
+            _ = walk.start()
+        }
+    }
+
+    func requestCycleInspect() {
+        cycleInspectRequested = true
     }
 
     func handleScenePhase(_ phase: ScenePhase) {
@@ -120,7 +160,7 @@ final class GameSession {
         case .active:
             sceneActive = true
             music.handleSceneActive(true)
-            if controlMode == .walk, !isPaused {
+            if controlMode == .walk, !movementLocked {
                 _ = walk.start()
             }
         default:
@@ -130,18 +170,43 @@ final class GameSession {
         }
     }
 
-    func presentFoundMoment() {
-        let caption = FoundMoment.captions[findCount % FoundMoment.captions.count]
-        findCount += 1
-        foundMoment = FoundMoment(caption: caption)
-        foundClearAt = Date().addingTimeInterval(FoundMoment.duration)
-        music.playFindChime()
+    func collect(_ kind: CloverKind) {
+        switch kind {
+        case .three:
+            threeLeafCount += 1
+        case .four:
+            fourLeafCount += 1
+        }
+        recentKinds.insert(kind, at: 0)
+        if recentKinds.count > 12 {
+            recentKinds.removeLast()
+        }
+        persist()
+
+        let caption: String
+        switch kind {
+        case .four:
+            caption = SpecimenMoment.fourCaptions[fourFindCount % SpecimenMoment.fourCaptions.count]
+            fourFindCount += 1
+            music.playFindChime()
+        case .three:
+            caption = SpecimenMoment.threeCaptions[threeFindCount % SpecimenMoment.threeCaptions.count]
+            threeFindCount += 1
+        }
+        specimen = SpecimenMoment(kind: kind, caption: caption)
+        specimenClearAt = Date().addingTimeInterval(SpecimenMoment.duration)
+        focusedClover = nil
+        pickAvailable = false
+        walk.stop()
     }
 
     func tickHUD() {
-        if let foundClearAt, Date() >= foundClearAt {
-            foundMoment = nil
-            self.foundClearAt = nil
+        if let specimenClearAt, Date() >= specimenClearAt {
+            specimen = nil
+            self.specimenClearAt = nil
+            if controlMode == .walk, sceneActive, !movementLocked {
+                _ = walk.start()
+            }
         }
     }
 
@@ -186,5 +251,8 @@ final class GameSession {
         static let controlMode = "controlMode"
         static let walkSensitivity = "walkSensitivity"
         static let hasSeenIntro = "hasSeenIntro"
+        static let threeLeafCount = "threeLeafCount"
+        static let fourLeafCount = "fourLeafCount"
+        static let recentCloverKinds = "recentCloverKinds"
     }
 }

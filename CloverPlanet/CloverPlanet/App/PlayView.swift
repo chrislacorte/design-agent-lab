@@ -14,6 +14,7 @@ struct PlayView: View {
 
             VStack {
                 HStack(alignment: .top) {
+                    pouchButton
                     Spacer()
                     if let status = session.walkStatusText {
                         Text(status)
@@ -40,16 +41,14 @@ struct PlayView: View {
 
                 Spacer()
 
-                if let moment = session.foundMoment {
-                    Text(moment.caption)
-                        .font(.system(size: 16, weight: .medium, design: .rounded))
+                if session.specimen == nil, let focused = session.focusedClover {
+                    Text(focused.kind.title)
+                        .font(.system(size: 15, weight: .semibold, design: .rounded))
                         .foregroundStyle(cream)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 12)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
                         .background(Capsule().fill(pill.opacity(0.78)))
-                        .padding(.bottom, 12)
-                        .transition(.opacity)
+                        .padding(.bottom, 8)
                 }
 
                 HStack(alignment: .bottom) {
@@ -57,19 +56,33 @@ struct PlayView: View {
                         session.joystick = value
                     }
                     Spacer()
-                    VStack(spacing: 14) {
-                        if session.pickAvailable {
-                            Button {
-                                world.pickIfAvailable()
-                            } label: {
-                                Text("Pick")
-                                    .font(.system(size: 16, weight: .semibold, design: .rounded))
-                                    .foregroundStyle(cream)
-                                    .frame(minWidth: 72, minHeight: 44)
-                                    .padding(.horizontal, 8)
-                                    .background(Capsule().fill(pill.opacity(0.82)))
+                    VStack(spacing: 12) {
+                        if session.pickAvailable, session.specimen == nil {
+                            HStack(spacing: 10) {
+                                if session.nearbyInspectCount > 1 {
+                                    Button {
+                                        session.requestCycleInspect()
+                                    } label: {
+                                        Text("Next")
+                                            .font(.system(size: 15, weight: .semibold, design: .rounded))
+                                            .foregroundStyle(cream)
+                                            .frame(minWidth: 64, minHeight: 44)
+                                            .background(Capsule().fill(pill.opacity(0.82)))
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                                Button {
+                                    world.collectFocused()
+                                } label: {
+                                    Text("Keep")
+                                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                                        .foregroundStyle(cream)
+                                        .frame(minWidth: 72, minHeight: 44)
+                                        .padding(.horizontal, 8)
+                                        .background(Capsule().fill(pill.opacity(0.82)))
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
                             .transition(.opacity.combined(with: .scale))
                         }
                         MagnifierButton(isActive: session.isMagnifying) { held in
@@ -81,8 +94,15 @@ struct PlayView: View {
                 .padding(.bottom, 18)
             }
             .animation(.easeInOut(duration: 0.2), value: session.pickAvailable)
-            .animation(.easeInOut(duration: 0.25), value: session.foundMoment?.id)
+            .animation(.easeInOut(duration: 0.2), value: session.focusedClover?.id)
+
+            if let moment = session.specimen {
+                SpecimenOverlay(moment: moment)
+                    .transition(.opacity)
+                    .zIndex(2)
+            }
         }
+        .animation(.easeInOut(duration: 0.28), value: session.specimen?.id)
         .onAppear {
             world.bind(session: session)
             session.resumeWalkIfNeeded()
@@ -97,5 +117,35 @@ struct PlayView: View {
         }) {
             SettingsSheet(session: session)
         }
+        .sheet(isPresented: $session.showCollection, onDismiss: {
+            session.closeCollection()
+        }) {
+            CollectionSheet(session: session)
+        }
+    }
+
+    private var pouchButton: some View {
+        Button {
+            session.openCollection()
+        } label: {
+            ZStack(alignment: .topTrailing) {
+                CloverGlyph(kind: session.fourLeafCount > 0 ? .four : .three, showsGlow: false)
+                    .frame(width: 30, height: 30)
+                    .padding(9)
+                    .background(Circle().fill(pill.opacity(0.72)))
+                if session.totalCollected > 0 {
+                    Text("\(session.totalCollected)")
+                        .font(.system(size: 10, weight: .bold, design: .rounded))
+                        .foregroundStyle(pill)
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 2)
+                        .background(Capsule().fill(cream))
+                        .offset(x: 4, y: -4)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Pouch")
+        .accessibilityValue("\(session.totalCollected) kept")
     }
 }

@@ -9,11 +9,13 @@ enum PrivacyCopy {
 
     static let introTitle = "Clover Planet"
 
-    static let introBody = "A small wanderer. An endless meadow. Four-leaf clover is rare. Hold the lens and look at the grass."
+    static let introBody = "A small wanderer. An endless meadow. Hold the lens, choose a clover — three leaves or four — and keep it. Four-leaf is rare."
 
     static let introBegin = "Begin"
 
     static let walkingPill = "Walking"
 
     static let simulatorPill = "Simulator: use joystick"
+
+    static let collectionLine = "Kept clovers stay on this iPhone. Nothing is sent anywhere."
 }

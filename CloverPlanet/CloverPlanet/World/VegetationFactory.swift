@@ -71,6 +71,14 @@ enum VegetationFactory {
             root.addChild(leaf)
         }
 
+        var ringMat = UnlitMaterial(color: Palette.fourLeafRim.withAlphaComponent(0))
+        ringMat.blending = .transparent(opacity: .init(scale: 0))
+        let ring = ModelEntity(mesh: .generateSphere(radius: 0.09), materials: [ringMat])
+        ring.scale = SIMD3(1.0, 0.08, 1.0)
+        ring.position = SIMD3(0, 0.01, 0)
+        ring.name = "select-ring"
+        root.addChild(ring)
+
         if isFour {
             var rim = UnlitMaterial(color: Palette.fourLeafRim.withAlphaComponent(0.0))
             rim.blending = .transparent(opacity: .init(scale: 0))
@@ -88,28 +96,32 @@ enum VegetationFactory {
         return root
     }
 
-    static func setMagnified(_ entity: Entity, fourLeaf: Bool, active: Bool) {
-        if let glint = entity.findEntity(named: "glint") as? ModelEntity {
-            var mat = UnlitMaterial(color: Palette.fourLeafRim.withAlphaComponent(active ? 0.85 : 0))
-            if active {
-                mat.blending = .transparent(opacity: .init(scale: 0.85))
-            } else {
-                mat.blending = .transparent(opacity: .init(scale: 0))
+    static func setInspected(_ entity: Entity, fourLeaf: Bool, magnified: Bool, selected: Bool) {
+        let leaflets = fourLeaf ? 4 : 3
+        let leafScale: SIMD3<Float>
+        if selected {
+            leafScale = SIMD3(1.62, 0.28, 1.18)
+        } else if magnified {
+            leafScale = SIMD3(1.42, 0.24, 1.06)
+        } else {
+            leafScale = SIMD3(1.35, 0.22, 1.0)
+        }
+        for i in 0..<leaflets {
+            if let leaf = entity.findEntity(named: "leaflet-\(i)") {
+                leaf.scale = leafScale
             }
+        }
+        if let glint = entity.findEntity(named: "glint") as? ModelEntity {
+            let glow: Float = selected ? 0.9 : (magnified && fourLeaf ? 0.55 : 0)
+            var mat = UnlitMaterial(color: Palette.fourLeafRim.withAlphaComponent(CGFloat(glow)))
+            mat.blending = .transparent(opacity: .init(scale: glow))
             glint.model?.materials = [mat]
         }
-        if fourLeaf && active {
-            for i in 0..<4 {
-                if let leaf = entity.findEntity(named: "leaflet-\(i)") {
-                    leaf.scale = SIMD3(1.5, 0.26, 1.12)
-                }
-            }
-        } else if fourLeaf {
-            for i in 0..<4 {
-                if let leaf = entity.findEntity(named: "leaflet-\(i)") {
-                    leaf.scale = SIMD3(1.35, 0.22, 1.0)
-                }
-            }
+        if let ring = entity.findEntity(named: "select-ring") as? ModelEntity {
+            let alpha: Float = selected ? 0.55 : 0
+            var mat = UnlitMaterial(color: Palette.fourLeafRim.withAlphaComponent(CGFloat(alpha)))
+            mat.blending = .transparent(opacity: .init(scale: alpha))
+            ring.model?.materials = [mat]
         }
     }
 

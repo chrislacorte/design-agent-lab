@@ -81,26 +81,56 @@ final class ChunkManager {
         return result
     }
 
-    func fourLeaf(near point: SIMD3<Float>, radius: Float) -> (chunk: Chunk, index: Int)? {
+    struct InspectHit {
+        var id: UInt64
+        var kind: CloverKind
+        var worldPosition: SIMD3<Float>
+        var entity: Entity
+        var restScale: Float
+        var distance: Float
+    }
+
+    func inspectHits(near point: SIMD3<Float>, radius: Float) -> [InspectHit] {
+        var result: [InspectHit] = []
         let r2 = radius * radius
         for chunk in nearbyChunks(to: point) {
-            for (i, clover) in chunk.clovers.enumerated() {
-                guard clover.isFourLeaf, !clover.picked else { continue }
+            for clover in chunk.clovers where !clover.picked {
                 let wp = chunk.worldPosition(local: clover.localPosition)
                 let dx = wp.x - point.x
                 let dz = wp.z - point.z
-                if dx * dx + dz * dz <= r2 {
-                    return (chunk, i)
+                let d2 = dx * dx + dz * dz
+                if d2 <= r2 {
+                    result.append(
+                        InspectHit(
+                            id: clover.id,
+                            kind: clover.isFourLeaf ? .four : .three,
+                            worldPosition: wp,
+                            entity: clover.entity,
+                            restScale: clover.restScale,
+                            distance: sqrt(d2)
+                        )
+                    )
                 }
             }
         }
-        return nil
+        result.sort { lhs, rhs in
+            if lhs.kind != rhs.kind {
+                return lhs.kind == .four && rhs.kind != .four
+            }
+            return lhs.distance < rhs.distance
+        }
+        return result
     }
 
-    func pick(in chunk: Chunk, index: Int) {
-        guard chunk.clovers.indices.contains(index) else { return }
-        chunk.clovers[index].picked = true
-        chunk.clovers[index].entity.removeFromParent()
+    func pick(id: UInt64) -> CloverKind? {
+        for chunk in chunks.values {
+            guard let index = chunk.clovers.firstIndex(where: { $0.id == id && !$0.picked }) else { continue }
+            let kind: CloverKind = chunk.clovers[index].isFourLeaf ? .four : .three
+            chunk.clovers[index].picked = true
+            chunk.clovers[index].entity.removeFromParent()
+            return kind
+        }
+        return nil
     }
 
     func applyWind(time: Float) {
@@ -161,8 +191,10 @@ final class ChunkManager {
                 if u < 0.09 {
                     let tooClose = occupied.contains { length($0 - SIMD2(lx, lz)) < 2.15 }
                     if tooClose { continue }
-                    if coord.x == 0 && coord.z == 0 && length(SIMD2(lx, lz) - SIMD2(3.4, 2.6)) < 1.8 {
-                        continue
+                    if coord.x == 0 && coord.z == 0 {
+                        let nearFour = length(SIMD2(lx, lz) - SIMD2(3.4, 2.6)) < 1.8
+                        let nearThree = length(SIMD2(lx, lz) - SIMD2(1.55, 1.15)) < 1.4
+                        if nearFour || nearThree { continue }
                     }
                     let treeHash = WorldSeed.hash(h, chunkX: coord.x, chunkZ: coord.z, index: 200 + index)
                     let tree = VegetationFactory.makeTree(hash: treeHash, haze: haze)
@@ -181,6 +213,15 @@ final class ChunkManager {
         }
 
         if coord.x == 0 && coord.z == 0 {
+            let threeX: Float = 1.55
+            let threeZ: Float = 1.15
+            let threeY = TerrainMesh.height(x: chunk.origin.x + threeX, z: chunk.origin.z + threeZ)
+            placeClover(
+                in: chunk,
+                local: SIMD3(threeX, threeY, threeZ),
+                isFour: false,
+                hash: WorldSeed.hash(WorldSeed.value, chunkX: 0, chunkZ: 0, index: 9002)
+            )
             let gx: Float = 3.4
             let gz: Float = 2.6
             let gy = TerrainMesh.height(x: chunk.origin.x + gx, z: chunk.origin.z + gz)

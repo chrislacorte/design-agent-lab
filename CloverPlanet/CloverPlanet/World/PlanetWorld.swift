@@ -22,7 +22,8 @@ final class PlanetWorld {
     private var time: Float = 0
     private var lastMediaTime: Double = 0
     private var highlighted: [ObjectIdentifier: Float] = [:]
-    private var pendingPick: (chunk: Chunk, index: Int)?
+    private var inspectHits: [ChunkManager.InspectHit] = []
+    private var inspectCursor = 0
 
     func bind(session: GameSession) {
         self.session = session
@@ -64,12 +65,15 @@ final class PlanetWorld {
         updateToken = nil
     }
 
-    func pickIfAvailable() {
-        guard let pendingPick, let session else { return }
-        chunks?.pick(in: pendingPick.chunk, index: pendingPick.index)
-        self.pendingPick = nil
-        session.pickAvailable = false
-        session.presentFoundMoment()
+    func collectFocused() {
+        guard let session, inspectHits.indices.contains(inspectCursor) else { return }
+        let id = inspectHits[inspectCursor].id
+        guard let kind = chunks?.pick(id: id) else { return }
+        inspectHits.removeAll { $0.id == id }
+        if inspectCursor >= inspectHits.count {
+            inspectCursor = 0
+        }
+        session.collect(kind)
     }
 
     private func configure(_ view: ARView) {
@@ -161,14 +165,14 @@ final class PlanetWorld {
             if dlen > 0.001 {
                 let dir = desired / dlen
                 let speed: Float = 1.6 + 0.8 * stickMag
-                if !session.isPaused {
+                if !session.movementLocked {
                     move = dir * speed * dt
                     yaw = atan2(-dir.x, -dir.z)
                 }
             }
         }
 
-        if session.controlMode == .walk, !session.isPaused, session.walkHardwareAvailable {
+        if session.controlMode == .walk, !session.movementLocked, session.walkHardwareAvailable {
             let sample = session.walk.consume()
             if sample.meters > 0 {
                 yaw = sample.heading
@@ -183,20 +187,25 @@ final class PlanetWorld {
 
         let speed = length(move) / max(dt, 0.0001)
         let leanDir = length(move) > 0.0001 ? normalize(move) : SIMD3(0, 0, -1)
-        wanderer.update(dt: dt, speed: session.isPaused ? 0 : speed, facing: yaw, lean: leanDir)
-
-        cameraRig.update(
-            dt: dt,
-            characterPosition: position + SIMD3(0, 0.45, 0),
-            characterYaw: yaw,
-            magnifying: session.isMagnifying && !session.isPaused
-        )
-        session.cameraYaw = cameraRig.currentYaw
+        wanderer.update(dt: dt, speed: session.movementLocked ? 0 : speed, facing: yaw, lean: leanDir)
 
         chunks.update(around: position)
         chunks.applyWind(time: time)
         updateClouds(around: position, dt: dt)
         updateInspect(session: session, chunks: chunks, position: position)
+
+        var focusPoint: SIMD3<Float>?
+        if session.isMagnifying, !session.isShowingSpecimen, inspectHits.indices.contains(inspectCursor) {
+            focusPoint = inspectHits[inspectCursor].worldPosition
+        }
+        cameraRig.update(
+            dt: dt,
+            characterPosition: position + SIMD3(0, 0.45, 0),
+            characterYaw: yaw,
+            magnifying: session.isMagnifying && !session.isPaused,
+            focusPoint: focusPoint
+        )
+        session.cameraYaw = cameraRig.currentYaw
 
         if let fog = sceneRoot.findEntity(named: "fog-shell") {
             fog.position = SIMD3(position.x, 6, position.z)
@@ -219,20 +228,47 @@ final class PlanetWorld {
     }
 
     private func updateInspect(session: GameSession, chunks: ChunkManager, position: SIMD3<Float>) {
+        if session.isShowingSpecimen {
+            session.pickAvailable = false
+            return
+        }
+
         let forward = SIMD3(-sin(yaw), 0, -cos(yaw))
         let focus = position + forward * 0.9
-        let radius: Float = session.isMagnifying ? 1.2 : 0
+        let radius: Float = session.isMagnifying ? 1.25 : 0
+
+        let hits = radius > 0 ? chunks.inspectHits(near: focus, radius: radius) : []
+        let previousID = inspectHits.indices.contains(inspectCursor) ? inspectHits[inspectCursor].id : session.focusedClover?.id
+        inspectHits = hits
+
+        if session.cycleInspectRequested {
+            session.cycleInspectRequested = false
+            if inspectHits.isEmpty {
+                inspectCursor = 0
+            } else if let previousID, let current = inspectHits.firstIndex(where: { $0.id == previousID }) {
+                inspectCursor = (current + 1) % inspectHits.count
+            } else {
+                inspectCursor = 0
+            }
+        } else if let previousID, let kept = inspectHits.firstIndex(where: { $0.id == previousID }) {
+            inspectCursor = kept
+        } else {
+            inspectCursor = 0
+        }
 
         var seen: Set<ObjectIdentifier> = []
-        if radius > 0 {
-            for clover in chunks.clovers(near: focus, radius: radius) {
-                let id = ObjectIdentifier(clover.entity)
-                seen.insert(id)
-                highlighted[id] = clover.restScale
-                let boosted = clover.restScale * 1.32
-                clover.entity.scale = SIMD3(repeating: boosted)
-                VegetationFactory.setMagnified(clover.entity, fourLeaf: clover.isFourLeaf, active: true)
-            }
+        for (index, hit) in inspectHits.enumerated() {
+            let id = ObjectIdentifier(hit.entity)
+            seen.insert(id)
+            let selected = index == inspectCursor
+            let scale = hit.restScale * (selected ? 1.7 : 1.28)
+            hit.entity.scale = SIMD3(repeating: scale)
+            VegetationFactory.setInspected(
+                hit.entity,
+                fourLeaf: hit.kind == .four,
+                magnified: true,
+                selected: selected
+            )
         }
 
         for chunk in chunks.chunks.values {
@@ -240,18 +276,26 @@ final class PlanetWorld {
                 let id = ObjectIdentifier(clover.entity)
                 if !seen.contains(id) {
                     clover.entity.scale = SIMD3(repeating: clover.restScale)
-                    VegetationFactory.setMagnified(clover.entity, fourLeaf: clover.isFourLeaf, active: false)
+                    VegetationFactory.setInspected(
+                        clover.entity,
+                        fourLeaf: clover.isFourLeaf,
+                        magnified: false,
+                        selected: false
+                    )
                 }
             }
         }
         highlighted = highlighted.filter { seen.contains($0.key) }
 
-        if session.isMagnifying, let hit = chunks.fourLeaf(near: focus, radius: 1.2) {
-            pendingPick = hit
+        if inspectHits.indices.contains(inspectCursor) {
+            let hit = inspectHits[inspectCursor]
+            session.focusedClover = FocusedClover(id: hit.id, kind: hit.kind)
             session.pickAvailable = true
+            session.nearbyInspectCount = inspectHits.count
         } else {
-            pendingPick = nil
+            session.focusedClover = nil
             session.pickAvailable = false
+            session.nearbyInspectCount = 0
         }
     }
 }
