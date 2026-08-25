@@ -14,47 +14,58 @@ final class Wanderer {
 
         var cloth = PhysicallyBasedMaterial()
         cloth.baseColor = .init(tint: Palette.cloth)
-        cloth.roughness = .init(float: 0.86)
+        cloth.roughness = .init(float: 0.9)
 
         var rust = PhysicallyBasedMaterial()
         rust.baseColor = .init(tint: Palette.scarf)
-        rust.roughness = .init(float: 0.8)
+        rust.roughness = .init(float: 0.82)
 
-        let body = ModelEntity(mesh: .generateSphere(radius: 0.28), materials: [cloth])
-        body.scale = SIMD3(1.0, 1.12, 0.92)
-        body.position = SIMD3(0, 0.30, 0)
+        var sack = PhysicallyBasedMaterial()
+        sack.baseColor = .init(tint: Palette.trunk)
+        sack.roughness = .init(float: 0.95)
+
+        let body = ModelEntity(mesh: .generateSphere(radius: 0.3), materials: [cloth])
+        body.scale = SIMD3(1.02, 1.18, 0.9)
+        body.position = SIMD3(0, 0.32, 0)
         wobble.addChild(body)
 
-        let head = ModelEntity(mesh: .generateSphere(radius: 0.15), materials: [cloth])
-        head.position = SIMD3(0, 0.58, 0.02)
+        let head = ModelEntity(mesh: .generateSphere(radius: 0.155), materials: [cloth])
+        head.position = SIMD3(0, 0.62, 0.03)
         wobble.addChild(head)
 
-        let collar = ModelEntity(mesh: .generateBox(size: SIMD3(0.22, 0.055, 0.28)), materials: [rust])
-        collar.position = SIMD3(0, 0.44, 0.02)
+        let collar = ModelEntity(mesh: .generateSphere(radius: 0.12), materials: [rust])
+        collar.scale = SIMD3(1.35, 0.38, 1.15)
+        collar.position = SIMD3(0, 0.46, 0.04)
         wobble.addChild(collar)
 
-        let tail = ModelEntity(mesh: .generateBox(size: SIMD3(0.08, 0.22, 0.05)), materials: [rust])
-        tail.position = SIMD3(0.08, 0.32, -0.12)
-        tail.orientation = simd_quatf(angle: 0.4, axis: SIMD3(1, 0, 0.2))
+        let tail = ModelEntity(mesh: .generateSphere(radius: 0.07), materials: [rust])
+        tail.scale = SIMD3(0.55, 1.6, 0.45)
+        tail.position = SIMD3(0.1, 0.34, -0.14)
+        tail.orientation = simd_quatf(angle: 0.55, axis: SIMD3(1, 0.15, 0))
         wobble.addChild(tail)
 
-        let hat = ModelEntity(mesh: .generateSphere(radius: 0.09), materials: [rust])
-        hat.scale = SIMD3(1.15, 0.45, 1.15)
-        hat.position = SIMD3(0, 0.70, 0.01)
+        let hat = ModelEntity(mesh: .generateSphere(radius: 0.1), materials: [rust])
+        hat.scale = SIMD3(1.2, 0.42, 1.2)
+        hat.position = SIMD3(0, 0.74, 0.02)
         wobble.addChild(hat)
 
-        var eyeMat = UnlitMaterial(color: UIColor(white: 0.18, alpha: 1))
-        let left = ModelEntity(mesh: .generateSphere(radius: 0.025), materials: [eyeMat])
-        left.position = SIMD3(-0.05, 0.60, 0.13)
-        let right = ModelEntity(mesh: .generateSphere(radius: 0.025), materials: [eyeMat])
-        right.position = SIMD3(0.05, 0.60, 0.13)
+        let pack = ModelEntity(mesh: .generateSphere(radius: 0.1), materials: [sack])
+        pack.scale = SIMD3(0.85, 1.05, 0.7)
+        pack.position = SIMD3(0, 0.36, -0.2)
+        wobble.addChild(pack)
+
+        var eyeMat = UnlitMaterial(color: UIColor(white: 0.16, alpha: 1))
+        let left = ModelEntity(mesh: .generateSphere(radius: 0.028), materials: [eyeMat])
+        left.position = SIMD3(-0.052, 0.635, 0.14)
+        let right = ModelEntity(mesh: .generateSphere(radius: 0.028), materials: [eyeMat])
+        right.position = SIMD3(0.052, 0.635, 0.14)
         wobble.addChild(left)
         wobble.addChild(right)
 
-        var blob = UnlitMaterial(color: UIColor(red: 0.2, green: 0.28, blue: 0.16, alpha: 0.28))
-        blob.blending = .transparent(opacity: .init(scale: 0.28))
-        let shadow = ModelEntity(mesh: .generateSphere(radius: 0.22), materials: [blob])
-        shadow.scale = SIMD3(1.1, 0.08, 1.1)
+        var blob = UnlitMaterial(color: UIColor(red: 0.18, green: 0.26, blue: 0.14, alpha: 0.3))
+        blob.blending = .transparent(opacity: .init(scale: 0.3))
+        let shadow = ModelEntity(mesh: .generateSphere(radius: 0.24), materials: [blob])
+        shadow.scale = SIMD3(1.15, 0.07, 1.15)
         shadow.position = SIMD3(0, 0.02, 0)
         root.addChild(shadow)
     }
@@ -63,9 +74,9 @@ final class Wanderer {
         root.orientation = simd_quatf(angle: facing, axis: SIMD3(0, 1, 0))
         if speed > 0.08 {
             walkPhase += dt * (7.5 + speed * 1.4)
-            let bounce = abs(sin(walkPhase)) * 0.05
+            let bounce = abs(sin(walkPhase)) * 0.055
             wobble.position = SIMD3(0, bounce, 0)
-            let leanAmt = min(0.18, speed * 0.08)
+            let leanAmt = min(0.2, speed * 0.085)
             let axis = SIMD3(-lean.z, 0, lean.x)
             let axisLen = length(axis)
             if axisLen > 0.001 {
@@ -73,7 +84,7 @@ final class Wanderer {
             }
         } else {
             walkPhase = 0
-            let bob = sin(Float(CACurrentMediaTime()) * 2.1) * 0.018
+            let bob = sin(Float(CACurrentMediaTime()) * 2.05) * 0.02
             wobble.position = SIMD3(0, bob, 0)
             wobble.orientation = simd_quatf(angle: 0, axis: SIMD3(0, 1, 0))
         }

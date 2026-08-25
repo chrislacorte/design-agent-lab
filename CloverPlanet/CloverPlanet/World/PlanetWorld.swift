@@ -92,7 +92,7 @@ final class PlanetWorld {
         sun.light.color = Palette.sun
         sun.light.intensity = 1_800
         sun.shadow = DirectionalLightComponent.Shadow()
-        sun.look(at: SIMD3(0, 0, 0), from: SIMD3(18, 14, 9), relativeTo: nil)
+        sun.look(at: SIMD3(0, 0, 0), from: SIMD3(22, 11, 10), relativeTo: nil)
         sceneRoot.addChild(sun)
 
         let fill = DirectionalLight()
@@ -103,45 +103,61 @@ final class PlanetWorld {
     }
 
     private func buildSky() {
-        var zenith = UnlitMaterial(color: Palette.skyZenith)
+        let zenith = UnlitMaterial(color: Palette.skyZenith)
         let dome = ModelEntity(mesh: .generateSphere(radius: 1), materials: [zenith])
-        dome.scale = SIMD3(-220, 220, 220)
+        dome.scale = SIMD3(-240, 240, 240)
         dome.name = "sky-dome"
         sceneRoot.addChild(dome)
 
-        var horizon = UnlitMaterial(color: Palette.skyHorizon.withAlphaComponent(0.55))
-        horizon.blending = .transparent(opacity: .init(scale: 0.55))
+        var horizon = UnlitMaterial(color: Palette.skyHorizon.withAlphaComponent(0.62))
+        horizon.blending = .transparent(opacity: .init(scale: 0.62))
         let band = ModelEntity(mesh: .generateSphere(radius: 1), materials: [horizon])
-        band.scale = SIMD3(-180, 70, -180)
-        band.position = SIMD3(0, 8, 0)
+        band.scale = SIMD3(-190, 62, -190)
+        band.position = SIMD3(0, 6, 0)
+        band.name = "horizon-band"
         sceneRoot.addChild(band)
 
-        var haze = UnlitMaterial(color: Palette.fog.withAlphaComponent(0.16))
-        haze.blending = .transparent(opacity: .init(scale: 0.16))
+        var haze = UnlitMaterial(color: Palette.fog.withAlphaComponent(0.18))
+        haze.blending = .transparent(opacity: .init(scale: 0.18))
         let fogShell = ModelEntity(mesh: .generateSphere(radius: 1), materials: [haze])
-        fogShell.scale = SIMD3(-70, 28, -70)
-        fogShell.position = SIMD3(0, 6, 0)
+        fogShell.scale = SIMD3(-72, 26, -72)
+        fogShell.position = SIMD3(0, 5, 0)
         fogShell.name = "fog-shell"
         sceneRoot.addChild(fogShell)
+
+        var farHaze = UnlitMaterial(color: Palette.fog.withAlphaComponent(0.12))
+        farHaze.blending = .transparent(opacity: .init(scale: 0.12))
+        let farShell = ModelEntity(mesh: .generateSphere(radius: 1), materials: [farHaze])
+        farShell.scale = SIMD3(-110, 36, -110)
+        farShell.position = SIMD3(0, 8, 0)
+        farShell.name = "fog-far"
+        sceneRoot.addChild(farShell)
     }
 
     private func buildClouds() {
         var mat = UnlitMaterial(color: Palette.cloud)
-        mat.blending = .transparent(opacity: .init(scale: 0.5))
-        for i in 0..<10 {
+        mat.blending = .transparent(opacity: .init(scale: 0.52))
+        for i in 0..<12 {
             let h = WorldSeed.hash(WorldSeed.value, chunkX: i, chunkZ: 11, index: 70)
-            let cloud = ModelEntity(
-                mesh: .generatePlane(width: WorldSeed.range(h, min: 14, max: 26), height: WorldSeed.range(h, min: 7, max: 13)),
+            let puff = Entity()
+            puff.name = "cloud-\(i)"
+            let w = WorldSeed.range(h, min: 12, max: 24)
+            let ht = WorldSeed.range(h, min: 6, max: 11)
+            let card = ModelEntity(mesh: .generatePlane(width: w, height: ht), materials: [mat])
+            puff.addChild(card)
+            let side = ModelEntity(
+                mesh: .generatePlane(width: w * 0.55, height: ht * 0.7),
                 materials: [mat]
             )
-            cloud.position = SIMD3(
-                WorldSeed.signed(h) * 48,
-                WorldSeed.range(h, min: 18, max: 28),
-                WorldSeed.signed(WorldSeed.hash(h, chunkX: 2, chunkZ: 0, index: 1)) * 48
+            side.position = SIMD3(w * 0.22, ht * 0.08, 0.4)
+            puff.addChild(side)
+            puff.position = SIMD3(
+                WorldSeed.signed(h) * 52,
+                WorldSeed.range(h, min: 16, max: 30),
+                WorldSeed.signed(WorldSeed.hash(h, chunkX: 2, chunkZ: 0, index: 1)) * 52
             )
-            cloud.name = "cloud-\(i)"
-            sceneRoot.addChild(cloud)
-            clouds.append(cloud)
+            sceneRoot.addChild(puff)
+            clouds.append(puff)
         }
     }
 
@@ -174,6 +190,9 @@ final class PlanetWorld {
 
         if session.controlMode == .walk, !session.movementLocked, session.walkHardwareAvailable {
             let sample = session.walk.consume()
+            if sample.stepped {
+                session.noteStep()
+            }
             if sample.meters > 0 {
                 yaw = sample.heading
                 let dir = SIMD3(-sin(yaw), 0, -cos(yaw))
@@ -208,10 +227,16 @@ final class PlanetWorld {
         session.cameraYaw = cameraRig.currentYaw
 
         if let fog = sceneRoot.findEntity(named: "fog-shell") {
-            fog.position = SIMD3(position.x, 6, position.z)
+            fog.position = SIMD3(position.x, 5, position.z)
+        }
+        if let far = sceneRoot.findEntity(named: "fog-far") {
+            far.position = SIMD3(position.x, 8, position.z)
         }
         if let sky = sceneRoot.findEntity(named: "sky-dome") {
             sky.position = SIMD3(position.x, 0, position.z)
+        }
+        if let band = sceneRoot.findEntity(named: "horizon-band") {
+            band.position = SIMD3(position.x, 6, position.z)
         }
     }
 

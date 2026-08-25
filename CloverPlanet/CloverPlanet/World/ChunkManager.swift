@@ -208,6 +208,10 @@ final class ChunkManager {
                     cloverCount += 1
                     let isFour = shouldBeFourLeaf(cloverCount: cloverCount, fourCount: &fourCount, hash: h, coord: coord)
                     placeClover(in: chunk, local: SIMD3(lx, ly, lz), isFour: isFour, hash: h)
+                } else if u < 0.62 {
+                    let tuft = VegetationFactory.makeGrassTuft(hash: h, haze: haze)
+                    tuft.position = SIMD3(lx, ly, lz)
+                    chunk.entity.addChild(tuft)
                 }
             }
         }

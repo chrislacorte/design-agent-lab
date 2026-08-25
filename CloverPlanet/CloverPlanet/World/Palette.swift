@@ -17,6 +17,6 @@ enum Palette {
     static let scarf = UIColor(red: 196 / 255, green: 92 / 255, blue: 74 / 255, alpha: 1)
     static let sun = UIColor(red: 1.0, green: 0.84, blue: 0.62, alpha: 1)
     static let skyFill = UIColor(red: 0.62, green: 0.74, blue: 0.92, alpha: 1)
-    static let fog = UIColor(red: 0.70, green: 0.76, blue: 0.80, alpha: 1)
+    static let fog = UIColor(red: 220 / 255, green: 214 / 255, blue: 196 / 255, alpha: 1)
     static let cloud = UIColor(red: 1.0, green: 0.98, blue: 0.94, alpha: 0.55)
 }

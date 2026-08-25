@@ -78,12 +78,14 @@ enum TerrainMesh {
     }
 
     private static func grassTexture(seed: UInt64) -> TextureResource? {
-        let dim = 32
+        let dim = 48
         var pixels = [UInt8](repeating: 0, count: dim * dim * 4)
         for y in 0..<dim {
             for x in 0..<dim {
                 let n = WorldSeed.hash(seed, chunkX: x, chunkZ: y, index: 3)
-                let t = WorldSeed.unit(n)
+                let n2 = WorldSeed.hash(seed, chunkX: y, chunkZ: x, index: 9)
+                let blotch = sin(Float(x) * 0.41) * cos(Float(y) * 0.33) * 0.5 + 0.5
+                let t = WorldSeed.unit(n) * 0.55 + WorldSeed.unit(n2) * 0.2 + blotch * 0.25
                 let c = lerpColor(Palette.grassDark, Palette.grassLight, t)
                 var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
                 c.getRed(&r, green: &g, blue: &b, alpha: &a)

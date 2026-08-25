@@ -12,6 +12,12 @@ struct PlayView: View {
             PlanetARView(world: world)
                 .ignoresSafeArea()
 
+            if session.isMagnifying, session.specimen == nil {
+                MagnifierLensView(kind: session.focusedClover?.kind)
+                    .offset(y: -36)
+                    .transition(.scale.combined(with: .opacity))
+            }
+
             VStack {
                 HStack(alignment: .top) {
                     pouchButton
@@ -41,7 +47,7 @@ struct PlayView: View {
 
                 Spacer()
 
-                if session.specimen == nil, let focused = session.focusedClover {
+                if session.specimen == nil, session.isMagnifying, let focused = session.focusedClover {
                     Text(focused.kind.title)
                         .font(.system(size: 15, weight: .semibold, design: .rounded))
                         .foregroundStyle(cream)
@@ -95,6 +101,7 @@ struct PlayView: View {
             }
             .animation(.easeInOut(duration: 0.2), value: session.pickAvailable)
             .animation(.easeInOut(duration: 0.2), value: session.focusedClover?.id)
+            .animation(.easeInOut(duration: 0.22), value: session.isMagnifying)
 
             if let moment = session.specimen {
                 SpecimenOverlay(moment: moment)
@@ -129,9 +136,9 @@ struct PlayView: View {
             session.openCollection()
         } label: {
             ZStack(alignment: .topTrailing) {
-                CloverGlyph(kind: session.fourLeafCount > 0 ? .four : .three, showsGlow: false)
-                    .frame(width: 30, height: 30)
-                    .padding(9)
+                SackGlyph()
+                    .frame(width: 28, height: 28)
+                    .padding(10)
                     .background(Circle().fill(pill.opacity(0.72)))
                 if session.totalCollected > 0 {
                     Text("\(session.totalCollected)")
@@ -145,7 +152,7 @@ struct PlayView: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Pouch")
+        .accessibilityLabel("Rucksack")
         .accessibilityValue("\(session.totalCollected) kept")
     }
 }

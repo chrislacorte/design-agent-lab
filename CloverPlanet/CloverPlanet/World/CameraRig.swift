@@ -33,10 +33,10 @@ final class CameraRig {
 
         let restHeight: Float = 4.6
         let restBack: Float = 7.0
-        let inspectHeight: Float = 2.05
-        let inspectBack: Float = 2.55
-        let closeHeight: Float = 0.82
-        let closeBack: Float = 1.15
+        let inspectHeight: Float = 1.85
+        let inspectBack: Float = 2.35
+        let closeHeight: Float = 0.72
+        let closeBack: Float = 1.02
 
         let height = restHeight
             + (inspectHeight - restHeight) * magnify
@@ -59,7 +59,7 @@ final class CameraRig {
             lookAt += (plantLook - lookAt) * specimen
         }
 
-        camera.camera.fieldOfViewInDegrees = 46 - 10 * specimen
+        camera.camera.fieldOfViewInDegrees = 46 - 12 * specimen
         camera.look(at: lookAt, from: position, relativeTo: nil)
     }
 

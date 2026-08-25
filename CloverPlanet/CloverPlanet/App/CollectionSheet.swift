@@ -6,29 +6,28 @@ struct CollectionSheet: View {
 
     private let cream = Color(red: 0.95, green: 0.90, blue: 0.82)
     private let ink = Color(red: 0.14, green: 0.18, blue: 0.12)
+    private let slotCount = 12
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
-                    if session.totalCollected == 0 {
-                        Text("The pouch is quiet. Hold the lens, choose a clover, and keep it.")
-                            .font(.system(size: 16, design: .rounded))
-                            .fixedSize(horizontal: false, vertical: true)
-                    } else {
-                        HStack(spacing: 16) {
-                            countCard(kind: .four, count: session.fourLeafCount)
-                            countCard(kind: .three, count: session.threeLeafCount)
+                VStack(alignment: .leading, spacing: 22) {
+                    HStack(spacing: 14) {
+                        SackGlyph()
+                            .frame(width: 36, height: 36)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Rucksack")
+                                .font(.system(size: 20, weight: .semibold, design: .rounded))
+                            Text(session.totalCollected == 0
+                                 ? PrivacyCopy.sackEmpty
+                                 : "\(session.fourLeafCount) four-leaf · \(session.threeLeafCount) three-leaf")
+                                .font(.system(size: 15, design: .rounded))
                         }
-                        if !session.recentKinds.isEmpty {
-                            Text("Recent")
-                                .font(.system(size: 15, weight: .semibold, design: .rounded))
-                            HStack(spacing: 10) {
-                                ForEach(Array(session.recentKinds.prefix(8).enumerated()), id: \.offset) { _, kind in
-                                    CloverGlyph(kind: kind, showsGlow: kind == .four)
-                                        .frame(width: 44, height: 44)
-                                }
-                            }
+                    }
+
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
+                        ForEach(0..<slotCount, id: \.self) { index in
+                            slot(at: index)
                         }
                     }
 
@@ -40,7 +39,7 @@ struct CollectionSheet: View {
                 .padding(24)
             }
             .background(Color(red: 0.93, green: 0.90, blue: 0.80))
-            .navigationTitle("Pouch")
+            .navigationTitle("Rucksack")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -57,22 +56,20 @@ struct CollectionSheet: View {
         .presentationDragIndicator(.visible)
     }
 
-    private func countCard(kind: CloverKind, count: Int) -> some View {
-        VStack(spacing: 10) {
-            CloverGlyph(kind: kind, showsGlow: kind == .four)
-                .frame(height: 88)
-            Text(kind.title)
-                .font(.system(size: 15, weight: .semibold, design: .rounded))
-            Text("\(count)")
-                .font(.system(size: 28, weight: .semibold, design: .rounded))
-                .monospacedDigit()
+    private func slot(at index: Int) -> some View {
+        let kind = session.recentKinds.indices.contains(index) ? session.recentKinds[index] : nil
+        return ZStack {
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color(red: 0.12, green: 0.18, blue: 0.12).opacity(kind == nil ? 0.06 : 0.12))
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(Color(red: 0.12, green: 0.18, blue: 0.12).opacity(0.12), lineWidth: 1)
+            if let kind {
+                CloverGlyph(kind: kind, showsGlow: kind == .four)
+                    .padding(8)
+            }
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 18)
-        .background(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(Color(red: 0.12, green: 0.18, blue: 0.12).opacity(0.08))
-        )
+        .frame(height: 72)
+        .accessibilityLabel(kind?.title ?? "Empty pocket")
     }
 }
 

@@ -43,7 +43,7 @@ struct SpecimenMoment: Identifiable, Equatable {
 
     static let threeCaptions = [
         "Three leaves. Still worth keeping.",
-        "A common clover. Into the pouch.",
+        "A common clover. Into the rucksack.",
         "Green, ordinary, kept."
     ]
 

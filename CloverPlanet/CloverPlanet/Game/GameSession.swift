@@ -28,6 +28,7 @@ final class GameSession {
     var walkHardwareAvailable = true
     var cameraYaw: Float = 0
     var cycleInspectRequested = false
+    var feltStep = false
 
     let music = AmbientMusicEngine()
     let walk = WalkMotionManager()
@@ -35,6 +36,7 @@ final class GameSession {
     private var fourFindCount = 0
     private var threeFindCount = 0
     private var specimenClearAt: Date?
+    private var stepClearAt: Date?
 
     var totalCollected: Int { threeLeafCount + fourLeafCount }
     var isShowingSpecimen: Bool { specimen != nil }
@@ -200,6 +202,11 @@ final class GameSession {
         walk.stop()
     }
 
+    func noteStep() {
+        feltStep = true
+        stepClearAt = Date().addingTimeInterval(0.45)
+    }
+
     func tickHUD() {
         if let specimenClearAt, Date() >= specimenClearAt {
             specimen = nil
@@ -208,12 +215,19 @@ final class GameSession {
                 _ = walk.start()
             }
         }
+        if let stepClearAt, Date() >= stepClearAt {
+            feltStep = false
+            self.stepClearAt = nil
+        }
     }
 
     var walkStatusText: String? {
         guard controlMode == .walk else { return nil }
         if !walkHardwareAvailable {
             return PrivacyCopy.simulatorPill
+        }
+        if feltStep {
+            return PrivacyCopy.stepPill
         }
         return PrivacyCopy.walkingPill
     }

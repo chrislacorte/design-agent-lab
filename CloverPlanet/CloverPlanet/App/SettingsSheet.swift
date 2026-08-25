@@ -63,7 +63,7 @@ struct SettingsSheet: View {
                         .padding(.top, 8)
 
                     if session.totalCollected > 0 {
-                        Text("Pouch: \(session.fourLeafCount) four-leaf, \(session.threeLeafCount) three-leaf. Local only.")
+                        Text("Rucksack: \(session.fourLeafCount) four-leaf, \(session.threeLeafCount) three-leaf. Local only.")
                             .font(.system(size: 15, design: .rounded))
                             .fixedSize(horizontal: false, vertical: true)
                     }
