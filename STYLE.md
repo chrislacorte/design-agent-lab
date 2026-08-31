@@ -51,10 +51,11 @@
 - Radius: `--radius-lg`
 - Padding: `--spacing-lg`
 
-### Immersive Media (Scroll-Slide)
-- Vollflächige Bühne auf `--color-media` (`#0f0f0f`), Overlay-Typo in Weiß
-- Canvas `position: sticky` in einem hohen Scroll-Track
-- UI-Chrome (Back-Link, Zähler) bleibt über Tokens für Größe/Gewicht gesteuert
+### Media-Reihe (Scroll-Slide)
+- Keine Vollbild-Bühne: Seite nutzt `--color-background`, Bilder als Reihe mit Abstand
+- Drei Panels nebeneinander (max. ~18rem), Portrait `3 / 4`
+- Sticky nur für die Galerie-Sektion, nicht als Fullscreen-Canvas
+- UI-Chrome (Back-Link, Hinweis) über Tokens
 
 ---
 

@@ -14,10 +14,8 @@ precision highp float;
 in vec2 vUv;
 out vec4 fragColor;
 
-uniform sampler2D uCurrent;
-uniform sampler2D uNext;
-uniform vec2 uCurrentSize;
-uniform vec2 uNextSize;
+uniform sampler2D uImage;
+uniform vec2 uImageSize;
 uniform vec2 uPlaneSize;
 uniform float uProgress;
 uniform float uAmplitude;
@@ -45,28 +43,28 @@ vec2 coverUv(vec2 uv, vec2 imageSize, vec2 planeSize) {
 void main() {
   vec2 uv = vUv;
   float t = clamp(uProgress, 0.0, 1.0);
-  vec4 currentColor = texture(uCurrent, coverUv(uv, uCurrentSize, uPlaneSize));
-  vec4 nextColor = texture(uNext, coverUv(uv, uNextSize, uPlaneSize));
+  vec4 color = texture(uImage, coverUv(uv, uImageSize, uPlaneSize));
 
-  if (uReducedMotion > 0.5) {
-    fragColor = mix(currentColor, nextColor, t);
+  if (uReducedMotion > 0.5 || abs(uDirection) < 0.01 || t < 0.001) {
+    fragColor = color;
     return;
   }
 
   float wave = sin(uv.y * PI);
-  float strength = sin(t * PI) * uAmplitude;
-  float useNext;
+  float strength = t * uAmplitude;
+  float inset = t * 0.04;
+  float visible = 1.0;
 
-  if (uDirection >= 0.0) {
-    // Forward: next reveals from the left, current keeps a "(" clip.
-    float edge = t - wave * strength;
-    useNext = step(uv.x, edge);
+  if (uDirection > 0.0) {
+    // "(" clip on the left: middle sticks out, top/bottom cut in.
+    float left = inset + (1.0 - wave) * strength;
+    visible = step(left, uv.x);
   } else {
-    // Backward: next reveals from the right, current keeps a ")" clip.
-    float edge = (1.0 - t) + wave * strength;
-    useNext = step(edge, uv.x);
+    // ")" clip on the right.
+    float right = 1.0 - inset - (1.0 - wave) * strength;
+    visible = step(uv.x, right);
   }
 
-  fragColor = mix(currentColor, nextColor, useNext);
+  fragColor = color * visible;
 }
 `;

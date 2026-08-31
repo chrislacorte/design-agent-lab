@@ -7,116 +7,40 @@
 html,
 body {
   margin: 0;
-  min-height: 100%;
 }
 
 body {
+  min-height: 100%;
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
   color: var(--color-text);
-  background: var(--color-media, #0f0f0f);
+  background: var(--color-background);
 }
 
-.scroll-track {
-  position: relative;
-  height: calc(var(--slide-count, 4) * 100vh);
-}
-
-.stage {
+.page-header {
   position: sticky;
   top: 0;
-  height: 100vh;
-  overflow: hidden;
-  background: var(--color-media, #0f0f0f);
-}
-
-.stage canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.fallback {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.fallback[hidden],
-.webgl-error[hidden] {
-  display: none;
-}
-
-.webgl-error {
-  position: absolute;
-  inset: auto 0 20%;
-  margin: 0 auto;
-  max-width: 28rem;
-  padding: var(--spacing-md) var(--spacing-lg);
-  color: #fff;
-  text-align: center;
-  background: color-mix(in srgb, #000 55%, transparent);
-  border-radius: var(--radius-md);
-}
-
-.overlay {
-  position: absolute;
-  inset: 0;
+  z-index: 2;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: var(--spacing-lg);
-  pointer-events: none;
-  color: #fff;
-}
-
-.overlay a,
-.overlay button {
-  pointer-events: auto;
-}
-
-.top-bar,
-.bottom-bar {
-  display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--spacing-md);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  background: var(--color-background);
 }
 
 .back {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  color: #fff;
+  color: var(--color-primary);
   text-decoration: none;
-  opacity: 0.85;
 }
 
 .back:hover {
-  opacity: 1;
-}
-
-.counter {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
-}
-
-.caption h1 {
-  margin: 0 0 var(--spacing-xs);
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.02em;
-}
-
-.caption p {
-  margin: 0;
-  max-width: 28rem;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: var(--font-size-sm);
+  text-decoration: underline;
 }
 
 .hint {
@@ -124,7 +48,103 @@ body {
   font-size: var(--font-size-sm);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.72;
+  color: var(--color-text-muted);
+}
+
+.scroll-track {
+  min-height: 220vh;
+}
+
+.gallery-stage {
+  position: sticky;
+  top: 4.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-xl);
+  background: var(--color-background);
+}
+
+.intro {
+  max-width: 40rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.intro h1 {
+  margin: 0 0 var(--spacing-sm);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.gallery {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  width: min(100%, 72rem);
+  margin: 0 auto;
+}
+
+.panel {
+  flex: 1 1 0;
+  max-width: 18rem;
+  margin: 0;
+}
+
+.panel canvas,
+.panel img.fallback {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  background: transparent;
+}
+
+.panel figcaption {
+  margin-top: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.webgl-error {
+  margin: 0 auto;
+  max-width: 28rem;
+  padding: var(--spacing-md) var(--spacing-lg);
+  color: var(--color-error);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.webgl-error[hidden] {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .gallery {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .panel {
+    width: min(100%, 18rem);
+    max-width: none;
+  }
+
+  .gallery-stage {
+    position: relative;
+    top: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
