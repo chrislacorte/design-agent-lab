@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebGL Scroll-Slide — Design Agent Lab</title>
+  <link rel="stylesheet" href="../../../tokens/design-tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="scroll-track" id="scroll-track" style="--slide-count: 4">
+    <section class="stage" aria-label="WebGL Bild-Slider, gesteuert durch Scrollen">
+      <canvas id="gl-canvas"></canvas>
+      <img
+        class="fallback"
+        id="fallback"
+        alt=""
+        hidden
+      >
+      <p class="webgl-error" id="webgl-error" hidden>
+        WebGL ist in diesem Browser nicht verfügbar. Die Slides werden ohne Kurven-Clip gezeigt.
+      </p>
+      <div class="overlay">
+        <div class="top-bar">
+          <a class="back" href="../../index.html">Zur Galerie</a>
+          <p class="counter" id="counter">01 / 04</p>
+        </div>
+        <div class="bottom-bar">
+          <div class="caption">
+            <h1 id="caption-title">Residenz</h1>
+            <p id="caption-body">Scrolle, um den Kurven-Clip zwischen den Fassaden zu steuern.</p>
+          </div>
+          <p class="hint" id="hint">Scrollen</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

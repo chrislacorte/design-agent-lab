@@ -51,6 +51,11 @@
 - Radius: `--radius-lg`
 - Padding: `--spacing-lg`
 
+### Immersive Media (Scroll-Slide)
+- Vollflächige Bühne auf `--color-media` (`#0f0f0f`), Overlay-Typo in Weiß
+- Canvas `position: sticky` in einem hohen Scroll-Track
+- UI-Chrome (Back-Link, Zähler) bleibt über Tokens für Größe/Gewicht gesteuert
+
 ---
 
 ## Do / Don't
