@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebGL Scroll-Slide — Design Agent Lab</title>
+  <link rel="stylesheet" href="../../../tokens/design-tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <a class="back" href="../../index.html">Zur Galerie</a>
+    <p class="hint" id="hint">Scrollen</p>
+  </header>
+
+  <main class="scroll-track" id="scroll-track">
+    <section class="gallery-stage" aria-label="Bildreihe mit Kurven-Clip, gesteuert durch Scrollen">
+      <div class="intro">
+        <h1>Fassaden</h1>
+        <p>Mehrere Bilder nebeneinander. Beim Scrollen wird der Clip aktiv — links die Ruheform, in der Mitte die C-Kurve, rechts die Gegenkurve.</p>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <figure class="panel">
+          <canvas data-panel="0" aria-label="Residenz, Rechteck"></canvas>
+          <figcaption>Ruhe</figcaption>
+        </figure>
+        <figure class="panel">
+          <canvas data-panel="1" aria-label="Balkone, Kurve von links"></canvas>
+          <figcaption>Scroll →</figcaption>
+        </figure>
+        <figure class="panel">
+          <canvas data-panel="2" aria-label="Turm, Kurve von rechts"></canvas>
+          <figcaption>← Scroll</figcaption>
+        </figure>
+      </div>
+
+      <p class="webgl-error" id="webgl-error" hidden>
+        WebGL ist in diesem Browser nicht verfügbar. Die Bilder werden ohne Kurven-Clip gezeigt.
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

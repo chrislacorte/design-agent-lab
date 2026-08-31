@@ -51,6 +51,12 @@
 - Radius: `--radius-lg`
 - Padding: `--spacing-lg`
 
+### Media-Reihe (Scroll-Slide)
+- Keine Vollbild-Bühne: Seite nutzt `--color-background`, Bilder als Reihe mit Abstand
+- Drei Panels nebeneinander (max. ~18rem), Portrait `3 / 4`
+- Sticky nur für die Galerie-Sektion, nicht als Fullscreen-Canvas
+- UI-Chrome (Back-Link, Hinweis) über Tokens
+
 ---
 
 ## Do / Don't
